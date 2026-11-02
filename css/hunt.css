@@ -1,0 +1,79 @@
+.reserves {
+    width:90px;
+    height:90px;
+
+    background-image:url('http://static.hunterreborn.localhost:81/static/img/permit_assets/permit_reserves_sprite.png');
+    background-repeat: no-repeat;
+    background-position: calc(var(--reserve) * -90px) 0;
+    background-color: transparent;
+    border-style: none;
+}
+
+.reserves:nth-child(1) {--reserve: 0;}
+.reserves:nth-child(2) {--reserve: 1;}
+.reserves:nth-child(3) {--reserve: 2;}
+.reserves:nth-child(4) {--reserve: 3;}
+.reserves:nth-child(5) {--reserve: 4;}
+.reserves:nth-child(6) {--reserve: 5;}
+.reserves:nth-child(7) {--reserve: 6;}
+.reserves:nth-child(8) {--reserve: 7;}
+.reserves:nth-child(9) {--reserve: 8;}
+.reserves:nth-child(10) {--reserve: 9;}
+.reserves:nth-child(11) {--reserve: 10;}
+.reserves:nth-child(12) {--reserve: 11;}
+
+.reserves:hover {background-color: #1e1e1e;}
+
+.reserves:active, .selected-reserve {background-color: #393939 !important;}
+
+.hunt-time {
+    background-color: #111 !important;
+    color: #BBB;
+    margin-bottom:20px;
+}
+
+.hunt-time option:hover {
+    background-color: #f9370d !important;
+    color: white;
+}
+
+.hunt-lodge-name {
+    color: #f9370d;
+    font-size: 10pt;
+    padding:10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding-left:0px;
+}
+
+.hunt-lodge-selected {
+    background-color: #393939;
+}
+
+.hunt-lodge-name:hover {
+    cursor: pointer;
+}
+
+.gfx-icon {
+    width: 16px;
+    height: 16px;
+    background-image: url('http://static.hunterreborn.localhost:81/static/img/mapgfx/icons_11_16.png');
+    flex-shrink: 0;
+    background-repeat: no-repeat;
+}
+
+.gfx-lodge{background-position: 0 -32px;}
+.gfx-tent{background-position: -144px -32px;}
+
+.btn-start-game {
+    font-weight: bold !important;
+    background-color: #f9370d;
+    width: 100%;
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-bottom: 20px;
+}
+
+.btn-start-game:hover, .btn-start-game:active {
+    background-color: #c52b0a !important;
+}

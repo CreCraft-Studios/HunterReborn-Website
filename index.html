@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Hunter Reborn - Keep the hunt alive</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+        <link rel="stylesheet" href="/css/store.css">
+        <link rel="stylesheet" href="/css/hunt.css">
+        <link rel="stylesheet" href="/css/map.css">
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+    </head>
+    <body>
+        <header style="min-width: 970px;">
+            <div class="text-center" style="margin-bottom: 10px;">
+                <div style="background-color: #000; width: 100%; min-height: 50px;">
+                    <nav id="navLogin" class="navbar navbar-expand-xl mx-auto hr-nav-profile">
+                        <button type="button" id="btn-login" class="btn btn-custom" data-bs-toggle="modal" data-bs-target="#modLogin">Signup/Login</button>
+                    </nav>
+                    <nav id="navProfile" class="navbar navbar-expand-xl mx-auto hr-nav-profile" style="display: none;">
+                        <p>gm$ <span id="profileGmsBalance">0</span></p>
+                        <p id="profileDisplayName">{Username}</p>
+                        <button id="btnLogout" type="button" class="btn btn-custom" data-bs-title="Logout" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </nav>
+                </div>
+
+                <nav class="rounded navbar navbar-expand-xl bg-body-tertiary mx-auto hr-nav" style="background-color: #808080fa !important; max-width: 1220px !important;">
+                    <button id="btn-hunt" type="button" class="btn btn-custom btn-hunt">
+                        <span>HUNT NOW</span>
+                    </button>
+                    <a href="#store/0">
+                        <button type="button" class="btn btn-custom btn-store">
+                            <i class="bi bi-cart"></i>STORE
+                        </button>
+                    </a>
+                    <div class="navbar-collapse">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link hr-nav" href="#news">NEWS</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link hr-nav disabled" aria-disabled="true">COMPETITIONS</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link hr-nav disabled" aria-disabled="true">LEADERBOARDS</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link hr-nav disabled" aria-disabled="true">MISSIONS</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main style="min-width: 970px;">
+            <div id="menu-feed" class="main-container container-xl menu-selected">
+                <div class="container">
+                    <div style="overflow: hidden; width: 100%; height: 551px; z-index: 999; position: relative;">
+                        <div class="menu-main-title">
+                            <h1 class="hr-title">Hunter Reborn</h1>
+                            <button type="button" class="btn btn-custom btn-start-game" style="width: 200px; font-size: 15pt;" id="btn-play">
+                                Play
+                            </button>
+                            <p>Keep the hunt alive</p>
+                        </div>
+                        <video playsinline autoplay muted loop>
+                            <source src="http://static.hunterreborn.localhost:81/static/img/landing_page_video.webm" type="video/webm">
+                        </video>
+                    </div>
+                    <p class="feed-txt">Hunter Reborn is an unofficial community project dedicated to keeping theHunter Classic alive and going. Built from the ground up by CreCraft Studios, Hunter Reborn aims to preserve the classic hunting experience and provide a way for players to continue enjoying the game for years to come.</p>
+                </div>
+            </div>
+            <div id="menu-news" class="main-container container-xl" style="display:none;">
+                <h3 style="padding: 10px; margin: 5px; color: white !important;">LATEST NEWS</h3>
+                <div class="container">
+                    <div>
+                        <div class="row">
+                            <p class="news-title news">title of news</p>
+                            <p class="news">date</p>
+                            <p class="news">This is one long text of this news. Or is it? To be fair, I don't really know. It could be short but could also be long. What do you count as long text? 21?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="menu-store" class="main-container container-xl" style="display:none;">
+                <h3 style="padding:10px; margin:5px; color: white !important;">STORE</h3>
+                <div class="store-layout">
+                    <div class="row">
+                        <div class="toolbar" id="store-sidebar"></div>
+                        <div class="store-content" id="store-catalog">
+                            <div id="store-items"></div>
+                            <div class="btn-toolbar" style="justify-content: center !important;" role="toolbar">
+                                <div class="btn-group me-2" role="group" id="store-btn-group"></div>
+                            </div>
+                        </div>
+                        <div class="store-content" id="store-item-display">
+                            <div class="item-display">
+                                <div class="item-display-inner">
+                                    <div class="item-display-img-holder">
+                                        <img src="http://static.hunterreborn.localhost:81/static/img/items/256/{img-source}" class="item-display-img">
+                                        <div class="item-display-btn">
+                                            <button type="button" style="margin: 0;" class="btn btn-primary store-btn-buy" data-item-id="">BUY</button>
+                                        </div>
+                                    </div>
+                            <h1 class="item-display-name"></h1>
+                                <div class="item-display-var"></div>
+                                <div class="item-display-data" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="An item's capacity cost indicates how much space it takes up in your inventory when you equip it" style="display: none;"></div>
+                                    <div class="item-display-des-holder">
+                                        <p></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="menu-hunt" class="main-container container-xl" style="display:none;">
+                <div style="padding: 10px; margin: 5px;">
+                    <h3 style="color: white !important;">CREATE SINGLE PLAYER GAME</h3>
+                    <p>Choose where to start your hunting session from. Click on one of the 12 reserve logos below to see a map of the corresponding reserve, and click on the lodges (the house symbols) to learn what species can be found in that area. You can also browse the world's map by clicking and dragging on it and zoom in and out using the mouse wheel.</p>
+                    <p>Some of the world's most magnificent natural environments as well as 45 different species of animals are waiting for you, happy hunting!</p>
+                    <div>
+                        <button class="reserves" data-reserve-id="1" data-idx="0"></button>
+                        <button class="reserves" data-reserve-id="2" data-idx="1"></button>
+                        <button class="reserves" data-reserve-id="3" data-idx="2"></button>
+                        <button class="reserves" data-reserve-id="4" data-idx="3"></button>
+                        <button class="reserves" data-reserve-id="5" data-idx="4"></button>
+                        <button class="reserves" data-reserve-id="6" data-idx="5"></button>
+                        <button class="reserves" data-reserve-id="7" data-idx="6"></button>
+                        <button class="reserves" data-reserve-id="8" data-idx="7"></button>
+                        <button class="reserves" data-reserve-id="9" data-idx="8"></button>
+                        <button class="reserves" data-reserve-id="10" data-idx="9"></button>
+                        <button class="reserves" data-reserve-id="11" data-idx="10"></button>
+                        <button class="reserves" data-reserve-id="12" data-idx="11"></button>
+                    </div>
+                    <div class="container" style="background-color: #1e1e1e !important; height: 100%;">
+                        <div class="row">
+                            <div class="col-2">
+                                <p style="margin-top: 5px; margin-bottom: 5px;">Start Time:</p>
+                                <select id="drp-start-time" class="form-select hunt-time" aria-label="Select start time">
+                                    <option value="0" disabled>0:00</option>
+                                    <option value="1" disabled>1:00</option>
+                                    <option value="2" disabled>2:00</option>
+                                    <option value="3" disabled>3:00</option>
+                                    <option value="4" disabled>4:00</option>
+                                    <option selected value="5">5:00</option>
+                                    <option value="6">6:00</option>
+                                    <option value="7">7:00</option>
+                                    <option value="8">8:00</option>
+                                    <option value="9">9:00</option>
+                                    <option value="10">10:00</option>
+                                    <option value="11">11:00</option>
+                                    <option value="12">12:00</option>
+                                    <option value="13">13:00</option>
+                                    <option value="14">14:00</option>
+                                    <option value="15">15:00</option>
+                                    <option value="16">16:00</option>
+                                    <option value="17">17:00</option>
+                                    <option value="18">18:00</option>
+                                </select>
+                                <button type="button" class="btn btn-custom btn-start-game" id="btn-start-game">
+                                    <span>Start Game</span>
+                                </button>
+                                <h5 id="reserve-title" style="margin-bottom: 20px;">Whitehart Island</h5>
+                                <div class="d-flex align-items-center">
+                                    <div class="gfx-lodge gfx-icon"></div>
+                                    <p class="mb-0 ms-2">Lodges:</p>
+                                </div>
+                                <div>
+                                    <div class="row">
+                                        <div class="col hunt-lodge-selected">
+                                            <p class="hunt-lodge-name" id="hunt-lodge-1" data-lodge="0">{Lodge Name 1}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <p class="hunt-lodge-name" id="hunt-lodge-2" data-lodge="1">{Lodge Name 2}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="gfx-tent gfx-icon"></div>
+                                    <p class="mb-0 ms-2">Tents:</p>
+                                </div>
+                                <p>You don't have any tents in this reserve. Tents that you place in a reserve act as portable spawn points and inventory access points. Get your tents at <a href="/#store" style="color:#f9370d; text-decoration-line: none;">the store</a></p>
+                                <div>
+                                </div>
+                            </div>
+                            <div class="col" style="padding-right: 0px;">
+                                <div id="map-container">
+                                    <div id="map"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <div class="container">
+                <div class="row justify-content-between">
+                    <div class="col-auto">
+                        <p>Hunter Reborn is an unofficial project, not affiliated with, made, supported, or endorsed by Expansive Worlds or Avalanche Studios Group. All trademarks, copyrights, and other intellectual property belong to their respective rights holders.</p>
+                    </div>
+                    <div class="col-auto">
+                        <p>© 2026 CreCraft Studios · Hunter Reborn is developed and maintained by CreCraft Studios.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <div class="modal fade" id="modLogin">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Signup / Login</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: white;"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Choose your sign in method</p>
+                        <div id="g_id_onload" data-client_id="129361755722-83abi6ustisg0enhrlcdl3lp96hppcum.apps.googleusercontent.com" data-ux_mode="redirect" data-login_uri="http://localhost:82/auth/google" data-auto_prompt="false">
+                        </div>
+                        <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="rectangular" data-logo_alignment="left">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modUsername" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Choose your username</h5>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" placeholder="Username" aria-label="Username" id="intUsername" style="width: 100%;">
+                        <p id="dnErr"></p>
+                        <button type="button" class="btn btn-primary" id="btnUsernameSave">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modPurchase">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"></h5>
+                    </div>
+                    <div class="modal-body">
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="http://localhost:82/javascript/API.js" type="application/javascript"></script>
+        <script src="/javascript/launcher.js" type="application/javascript"></script>
+        <script src="/javascript/account.js" type="application/javascript"></script>
+        <script src="/javascript/main.js" type="application/javascript"></script>
+        <script src="/javascript/store.js" type="application/javascript"></script>
+        <script src="/javascript/menu.js" type="application/javascript"></script>
+        <script src="/javascript/map.js" type="application/javascript"></script>
+    </body>
+</html>

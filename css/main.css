@@ -1,0 +1,164 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: url('/images/main_page_background.jpg') no-repeat center 0 #000 !important;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-hunt {
+    font-weight: bold !important;
+    background-color: #f9370d;
+}
+
+.btn-store {
+    background-color: #00a3ce;
+}
+
+.btn-custom {
+    color: white !important;
+    margin-left: 5px;
+}
+
+.btn-hunt:hover,
+.btn-store:hover,
+.btn-hunt:active,
+.btn-store:active {
+    background-color: #373737 !important;
+}
+
+.btn-store a {
+    color: white;
+    text-decoration: none;
+}
+
+.main-container {
+    background-color: #111;
+    color: #BBB;
+    max-width: 1220px !important;
+    width: 100%;
+    flex: 1;
+}
+
+.news-title {
+    color: #f9370d !important;
+    font-weight: bold;
+}
+
+.news {
+    margin-bottom: 0px;
+    padding-bottom: 0px;
+}
+
+.hr-nav-profile {
+    margin-bottom: 20px;
+    max-width: 1220px !important;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.hr-nav-profile p {
+    color: white;
+    margin: 0px;
+    padding: 0 8px;
+}
+
+#profileGmsBalance {
+    background-color: #cccccc;
+    border-radius: 10px;
+    color: #222;
+    margin-left: 4px;
+    font-size: 13px;
+    padding: 1px 7px;
+}
+
+.hr-nav {
+    color:white !important;
+    font-weight: bold;
+}
+
+.hr-nav:hover {
+    color: #f9370d !important;
+    cursor: pointer !important;
+}
+
+.hr-nav.disabled {
+    color: black !important;
+    text-decoration-line: line-through;
+    cursor: not-allowed !important;
+    pointer-events: auto !important;
+}
+
+.menu-main-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 551px;
+    width: 100%;
+    z-index: 99999;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+video {
+    width: 100%;
+    height: 551px;
+    position: absolute;
+    z-index: 9999;
+    top: 0px;
+    left: 0px;
+}
+
+.feed-txt {
+    font-size: 15pt;
+    padding-top: 20px;
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 50px;
+}
+
+footer > .container {
+    max-width: 1220px !important;    
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #111;
+    color: #BBB;
+}
+
+.hr-title {
+    font-family: system-ui;
+    color: #ff6600;
+    font-weight: bold;
+    font-size: 50pt;
+    -webkit-text-stroke: 0.5px black;
+}
+
+#modLogin .modal-content,
+#modUsername .modal-content,
+#modPurchase .modal-content {
+    background-color: #111;
+    color: #BBB;
+}
+
+.hr-nav-head {
+    flex-wrap: nowarp !important;
+    min-width: 970px;
+    max-width: 1220px !important;
+}
