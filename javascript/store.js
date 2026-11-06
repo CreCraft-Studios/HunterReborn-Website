@@ -40,6 +40,7 @@ const STORE = (function(){
 
         if (item.price > Profile.get().gms) {
             alert("Not enough gm$");
+            btn.disabled=false;
             return;
         }
 
@@ -183,7 +184,7 @@ const STORE = (function(){
                                                     <span class="price">12000 gm$</span>*/
     }
 
-    function createItemDOM(item){//id, name, price, variation, img, description, notBuyable) {
+    function createItemDOM(item){
         const display = document.getElementById("store-item-display");
         display.querySelector(".item-display-name").innerText = item.name;
         display.querySelector(".item-display-var").innerText=item.variation;
@@ -235,7 +236,7 @@ const STORE = (function(){
         document.getElementById("store-items").replaceChildren();
 
         const pageSize = catalog.total;
-        const startIndex = shop.index;
+        const startIndex = catalog.total * shop.page;//shop.index;
 
         const maxLen = Math.min(pageSize, itemIds.length - startIndex);
         const totalPages = Math.ceil(itemIds.length / pageSize);
@@ -250,22 +251,7 @@ const STORE = (function(){
                     item.variation, item.image, item.notBuyable));
         }
 
-        if (totalPages>1) {
-            for(let a=0; a<totalPages; a++) {
-                const btn = document.createElement("button");
-                btn.type="button";
-                btn.classList.add("btn", "store-btn-group");
-
-                if (shop.page==a)
-                    btn.classList.add("disabled");
-
-                btn.innerText=a + 1;
-                btn.dataset.page=a;
-                btn.addEventListener("click", changePage);
-
-                document.getElementById("store-btn-group").appendChild(btn);
-            }
-        }
+        createPagination(totalPages);
 
         window.scrollTo({top: 0, behavior: 'smooth'});
     }
@@ -306,19 +292,47 @@ const STORE = (function(){
 
         const selected = document.getElementById(`cat${catalog.parentKeys.get(`child_${catId}`)}`);
         selected.classList.add("selected");
-
-        const oldSub = document.querySelector(".toolbar .sub-cat");
-        if (oldSub)
-            oldSub.remove();
         
         selected.parentElement.appendChild(
             createStoreSubCat(catalog.json[parseInt(selected.dataset.idx)].children, catId, selected.id
         ));
 
-        shop.selectedCategory=(Number.isNaN(Number(catId)) ? (catId=="all" ? -1 : -2) : Number(catId));// )Number(catId);
+        shop.selectedCategory=(Number.isNaN(Number(catId)) ? (catId=="all" ? -1 : -2) : Number(catId));
         shop.index=0;
         shop.page=0;
         createItems();
+    }
+
+    function createPagination(totalPages) {
+        const container = document.getElementById("store-btn-group");
+        container.replaceChildren();
+
+        if (totalPages<=1)
+            return;
+
+        const maxVisible = 10;
+        let start = shop.page - Math.floor(maxVisible / 2);
+        start = Math.max(0, start);
+        start = Math.min(start, totalPages - maxVisible);
+        if (start<0)
+            start=0;
+
+        let end = Math.min(totalPages, start + maxVisible);
+        
+        for (let i=start; i<end; i++) {
+            const btn = document.createElement("button");
+            btn.type="button";
+            btn.classList.add("btn", "store-btn-group");
+
+            if (shop.page===i)
+                btn.classList.add("disabled");
+
+            btn.innerText = i + 1;
+            btn.dataset.page=i;
+
+            btn.addEventListener("click", changePage);
+            container.appendChild(btn);
+        }
     }
 
     return {

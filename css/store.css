@@ -227,9 +227,10 @@
 
 .store-content .item-display {
     background: #1D1D1D;
-    position: absolute;
+    position: relative;
     margin-left: 10px;
     width: 710px;
+    top: -15px;
 }
 
 .store-content .item-display-inner {
