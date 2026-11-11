@@ -152,7 +152,8 @@ footer > .container {
 
 #modLogin .modal-content,
 #modUsername .modal-content,
-#modPurchase .modal-content {
+#modPurchase .modal-content,
+#modGameSettings .modal-content {
     background-color: #111;
     color: #BBB;
 }

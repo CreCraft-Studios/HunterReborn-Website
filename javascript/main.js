@@ -264,7 +264,7 @@ HUNT = (function(){
 
         await Profile.create();
 
-        [...document.querySelectorAll('[data-bs-toggle="tooltip"]')].map(t=>new bootstrap.Tooltip(t));
+        [...document.querySelectorAll('[data-bs-tooltip="tooltip"]')].map(t=>new bootstrap.Tooltip(t));
     }
 
     document.getElementById("btn-play").addEventListener("click", function(){
@@ -282,3 +282,12 @@ HUNT = (function(){
         game
     }
 })();
+
+/*(function(){
+    function loadGameSettings() {
+        if (!LAUNCHER.isLauncher())
+            return;
+
+
+    }
+})();*/
