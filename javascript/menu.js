@@ -3,6 +3,8 @@
     pages.set("hunt", "menu-hunt");
     pages.set("store", "menu-store");
     pages.set("news", "menu-news");
+    pages.set("terms", "menu-terms");
+    pages.set("privacy", "menu-privacy");
 
     async function loadPage() {
         const startPage = window.location.hash.substring(1).split('/')[0];
