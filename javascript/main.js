@@ -283,11 +283,94 @@ HUNT = (function(){
     }
 })();
 
-/*(function(){
-    function loadGameSettings() {
+(async function(){
+    let game_settings;
+
+
+    function saveSettings() {
+        const parent = document.getElementById("modGameSettings");
+
+        const checks = parent.querySelectorAll('[data-gs-type="bool"]');
+        const selects = parent.querySelectorAll('[data-gs-type="select"]');
+
+        checks.forEach(item =>{
+            game_settings[item.dataset.gsKey]=item.checked;
+        });
+
+        selects.forEach(item=>{
+            game_settings[item.dataset.gsKey]=item.selectedIndex;
+        });
+
+        const resHolder = document.getElementById("gsResolution");
+        const res = resHolder.options[resHolder.selectedIndex];
+
+        game_settings.selected_resolution.width=parseInt(res.dataset.width);
+        game_settings.selected_resolution.height=parseInt(res.dataset.height);
+        game_settings.selected_resolution.rate=parseInt(res.dataset.rate);
+
+        const new_game_settings=game_settings;
+        delete new_game_settings.resolutions;
+        const json = JSON.stringify(new_game_settings);
+        console.log(json);
+
+        chrome.webview.hostObjects.GameSettings.Save(json);
+    }
+
+    function loadSettings() {
+        document.getElementById("btnGameSettings").setAttribute("style", "display: block;");
+
+        const gsFS = document.getElementById("gsFullScreen");
+        const gsVS = document.getElementById("gsVerticalSync");
+        const gsReso = document.getElementById("gsResolution");
+        const gsScene = document.getElementById("gsSceneComplex");
+        const gsTexture = document.getElementById("gsTexture");
+        const gsShadow = document.getElementById("gsShadow");
+        const gsAnti = document.getElementById("gsAntiAliasing");
+        const gsFilter = document.getElementById("gsFilter");
+        const gsCtx = document.getElementById("gsContextHelp");
+        const gsAudio = document.getElementById("gsExtendedAudio");
+
+        game_settings.resolutions.forEach(reso =>{
+            const d = document.createElement("option");
+            d.dataset.width = reso.width;
+            d.dataset.height=reso.height;
+            d.dataset.rate=reso.rate;
+
+            d.innerText=`${reso.width} x ${reso.height} ${reso.rate}Hz`;
+
+            if (game_settings.selected_resolution.width == reso.width &&
+                game_settings.selected_resolution.height == reso.height &&
+                game_settings.selected_resolution.rate == reso.rate
+            )
+                d.selected=true;
+
+            gsReso.appendChild(d);
+        });
+
+        gsFS.checked=game_settings.fullscreen;
+        gsVS.checked=game_settings.vertical_sync;
+        gsCtx.checked=game_settings.context_help;
+        gsAudio.checked=game_settings.audio_memory;
+
+        gsScene.selectedIndex = game_settings.scene_complexity;
+        gsTexture.selectedIndex = game_settings.texture_quality;
+        gsShadow.selectedIndex = game_settings.shadow_quality;
+        gsAnti.selectedIndex = game_settings.anti_aliasing;
+        gsFilter.selectedIndex=game_settings.anisotropic_filtering;
+
+        document.getElementById("modGSBTNCancel").addEventListener("click", loadSettings);
+        document.getElementById("modGSBTNSave").addEventListener("click", saveSettings);
+    }
+
+    async function loadGameSettings() {
         if (!LAUNCHER.isLauncher())
             return;
 
-
+        const json = await chrome.webview.hostObjects.GameSettings.Get();
+        game_settings = JSON.parse(json);
+        console.log(game_settings);
+        loadSettings();
     }
-})();*/
+
+    await loadGameSettings();
+})();

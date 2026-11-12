@@ -23,12 +23,12 @@
                     <nav id="navProfile" class="navbar navbar-expand-xl mx-auto hr-nav-profile" style="display: none;">
                         <p>gm$ <span id="profileGmsBalance">0</span></p>
                         <p id="profileDisplayName">{Username}</p>
-                        <!--<button id="btnGameSettings" type="button" class="btn btn-custom" data-bs-title="Game Settings" data-bs-tooltip="tooltip" data-bs-placement="bottom" data-bs-toggle="modal" data-bs-target="#modGameSettings">
+                        <button id="btnGameSettings" type="button" class="btn btn-custom" data-bs-title="Game Settings" data-bs-tooltip="tooltip" data-bs-placement="bottom" data-bs-toggle="modal" data-bs-target="#modGameSettings" style="display: none;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear" viewBox="0 0 16 16">
                                 <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/>
                                 <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"/>
                             </svg>
-                        </button>-->
+                        </button>
                         <button id="btnLogout" type="button" class="btn btn-custom" data-bs-title="Logout" data-bs-tooltip="tooltip" data-bs-placement="bottom">
                             <i class="bi bi-box-arrow-right"></i>
                         </button>
@@ -432,12 +432,12 @@
                     <div class="modal-body">
                         <div class="form-check">
                             <label class="form-check-label" for="gsFullScreen">Full Screen</label>
-                            <input class="form-check-input" type="checkbox" id="gsFullScreen">
+                            <input class="form-check-input" type="checkbox" id="gsFullScreen" data-gs-key="fullscreen" data-gs-type="bool">
                         </div>
                         <hr>
                         <div class="form-check">
                             <label class="form-check-label" for="gsVerticalSync">Vertical Sync</label>
-                            <input class="form-check-input" type="checkbox" id="gsVerticalSync">
+                            <input class="form-check-input" type="checkbox" id="gsVerticalSync" data-gs-key="vertical_sync" data-gs-type="bool">
                         </div>
                         <hr>
                         <div class="form-check">
@@ -449,7 +449,7 @@
                         <div class="form-check">
                             <label class="form-check-label" for="gsSceneComplex">Scene Complexity</label>
                             <p>Scene complexity handles vegetation density and render distance. For render distance, Low settings will grant 220m maximum horizontal vision. Medium settings will grant 270m. High/Very High will grant 320m.</p>
-                            <select class="form-select" id="gsSceneComplex">
+                            <select class="form-select" id="gsSceneComplex" data-gs-key="scene_complexity" data-gs-type="select">
                                 <option value="0">Low</option>
                                 <option value="1">Medium</option>
                                 <option value="2">High</option>
@@ -460,7 +460,7 @@
                         <div class="form-check">
                             <label class="form-check-label" for="gsTexture">Texture Quality</label>
                             <p>High quality textures requires 512MB video card memory in singleplayer and 768MB in multiplayer.</p>
-                            <select class="form-select" id="gsTexture">
+                            <select class="form-select" id="gsTexture" data-gs-key="texture_quality" data-gs-type="select">
                                 <option value="0">Low</option>
                                 <option value="1">Medium</option>
                                 <option value="2">High</option>
@@ -469,7 +469,7 @@
                         <hr>
                         <div class="form-check">
                             <label class="form-check-label" for="gsShadow">Shadow Quality</label>
-                            <select class="form-select" id="gsShadow">
+                            <select class="form-select" id="gsShadow" data-gs-key="shadow_quality" data-gs-type="select">
                                 <option value="0">Low</option>
                                 <option value="1">Medium</option>
                                 <option value="2">High</option>
@@ -479,7 +479,7 @@
                         <hr>
                         <div class="form-check">
                             <label class="form-check-label" for="gsAntiAliasing">Multisample Anti-Aliasing</label>
-                            <select class="form-select" id="gsAntiAliasing">
+                            <select class="form-select" id="gsAntiAliasing" data-gs-key="anti_aliasing" data-gs-type="select">
                                 <option value="0">1x</option>
                                 <option value="1">2x</option>
                                 <option value="2">4x</option>
@@ -489,7 +489,7 @@
                         <hr>
                         <div class="form-check">
                             <label class="form-check-label" for="gsFilter">Anisotropic Filtering</label>
-                            <select class="form-select" id="gsFilter">
+                            <select class="form-select" id="gsFilter" data-gs-key="anisotropic_filtering" data-gs-type="select">
                                 <option value="0">off</option>
                                 <option value="1">1x</option>
                                 <option value="2">2x</option>
@@ -501,27 +501,27 @@
                         <hr>
                         <div class="form-check">
                             <label class="form-check-label" for="gsContextHelp">Contextual Help</label>
-                            <input class="form-check-input" type="checkbox" id="gsContextHelp">
+                            <input class="form-check-input" type="checkbox" id="gsContextHelp" data-gs-key="context_help" data-gs-type="bool">
                         </div>
                         <hr>
                         <div class="form-check">
                             <label class="form-check-label" for="gsExtendedAudio">Extended Audio Memory</label>
-                            <input class="form-check-input" type="checkbox" id="gsExtendedAudio">
+                            <input class="form-check-input" type="checkbox" id="gsExtendedAudio" data-gs-key="audio_memory" data-gs-type="bool">
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-success">Save</button>
-                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-success" id="modGSBTNSave" data-bs-dismiss="modal">Save</button>
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal" id="modGSBTNCancel">Cancel</button>
                     </div>
                 </div>
             </div>
         </div>
-        <script src="http://localhost:82/javascript/API.js" type="application/javascript"></script>
+        <script src="https://api-hr.crecraftstudios/javascript/API.js" type="application/javascript"></script>
         <script src="/javascript/launcher.js" type="application/javascript"></script>
         <script src="/javascript/account.js" type="application/javascript"></script>
         <script src="/javascript/main.js" type="application/javascript"></script>
         <script src="/javascript/store.js" type="application/javascript"></script>
         <script src="/javascript/menu.js" type="application/javascript"></script>
-        <script src="/javascript/map.js" type="application/javascript"></script>
+        <!--<script src="/javascript/map.js" type="application/javascript"></script>-->
     </body>
 </html>
