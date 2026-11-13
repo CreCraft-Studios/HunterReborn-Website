@@ -8,13 +8,13 @@
         0: {
             columns:4,
             rows:4,
-            path:"http://map.hunterreborn.localhost:81/v7/tiles/2/"
+            path:"https://static-hr.crecraftstudios.com/content/v7/tiles/2/"
         },
 
         1: {
             columns:8,
             rows:8,
-            path:"http://map.hunterreborn.localhost:81/v7/tiles/3/"
+            path:"https://static-hr.crecarftstudios.com/content/v7/tiles/3/"
         }
     };
 
