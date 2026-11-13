@@ -1,4 +1,4 @@
-ssLAUNCHER = (function(){
+LAUNCHER = (function(){
 
     function openHuntMenu() {
         if (!isLauncher()) {
