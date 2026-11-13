@@ -14,7 +14,7 @@ const STORE = (function(){
     const storeCatalogTemplate = `<div class="item">
                                         <div class="item-inner">
                                                 <a class="details-link" data-item-id="" href="#store/item/{id}">
-                                                    <img class="item-image" src="http://static.hunterreborn.localhost:81/static/img/items/256/{img-source}">
+                                                    <img class="item-image" src="https://static-hr.crecraftstudios.com/static/img/items/256/{img-source}">
                                                     <div class="info"></div>
                                                 </a>
 
@@ -201,8 +201,8 @@ const STORE = (function(){
         } else itemData.style="display: none;"
 
         if (isGun(item.id))
-            display.querySelector(".item-display-img").src=`http://static.hunterreborn.localhost:81/static/img/items/1024/${item.image}.png`;
-        else display.querySelector(".item-display-img").src=`http://static.hunterreborn.localhost:81/static/img/items/256/${item.image}.png`;
+            display.querySelector(".item-display-img").src=`https://static-hr.crecraftstudios.com/static/img/items/1024/${item.image}.png`;
+        else display.querySelector(".item-display-img").src=`https://static-hr.crecraftstudios.com/static/img/items/256/${item.image}.png`;
 
         const btn = display.querySelector(".store-btn-buy");
         btn.dataset.itemId=item.id;
