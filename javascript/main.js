@@ -276,6 +276,26 @@ HUNT = (function(){
 
     });
 
+    let loginWindow;
+    document.getElementById("btn-login").addEventListener("click", ()=>{
+        loginWindow = window.open("https://api-hr.crecraftstudios.com/account/login", "HunterRebornLogin", "width=500,height=150");
+    });
+
+    window.addEventListener("message", async (e)=>{
+        if (e.origin!=="https://api-hr.crecraftstudios.com")
+            return;
+
+        if (e.source!== loginWindow)
+            return;
+
+        if (e.data?.type==="LOGIN_SUCCESS") {
+            const profile = Profile.get();
+            await profile.init();
+
+            loginWindow=null;
+        }
+    });
+
     init();
 
     return {
