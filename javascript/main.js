@@ -278,7 +278,7 @@ HUNT = (function(){
 
     let loginWindow;
     document.getElementById("btn-login").addEventListener("click", ()=>{
-        loginWindow = window.open("https://api-hr.crecraftstudios.com/account/login", "HunterRebornLogin", "width=500,height=150");
+        loginWindow = window.open("https://api-hr.crecraftstudios.com/account/login", "HunterRebornLogin", "width=700,height=350");
     });
 
     window.addEventListener("message", async (e)=>{
