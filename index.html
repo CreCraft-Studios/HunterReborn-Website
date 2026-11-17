@@ -11,6 +11,7 @@
         <link rel="stylesheet" href="/css/store.css">
         <link rel="stylesheet" href="/css/hunt.css">
         <link rel="stylesheet" href="/css/map.css">
+        <link rel="icon" type="image/png" href="/images/icon.png"
     </head>
     <body>
         <header style="min-width: 970px;">
@@ -373,29 +374,12 @@
                         <p>© 2026 CreCraft Studios · Hunter Reborn is developed and maintained by CreCraft Studios.</p>
                     </div>
                     <div class="col-auto">
-                        <a href="#terms">Terms of Use</a>
-                        <a href="#privacy">Privacy Policy</a>
+                        <a href="#terms" style="color: #f9370d;">Terms of Use</a>
+                        <a href="#privacy" style="color: #f9370d;">Privacy Policy</a>
                     </div>
                 </div>
             </div>
         </footer>
-        <!--<div class="modal fade" id="modLogin">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Signup / Login</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: white;"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>Choose your sign in method</p>
-                        <div id="g_id_onload" data-client_id="129361755722-83abi6ustisg0enhrlcdl3lp96hppcum.apps.googleusercontent.com" data-ux_mode="redirect" data-login_uri="https://api-hr.crecraftstudios.com/auth/google" data-auto_prompt="false">
-                        </div>
-                        <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="rectangular" data-logo_alignment="left">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>-->
 
         <div class="modal fade" id="modUsername" data-bs-backdrop="static">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -420,6 +404,20 @@
                     </div>
                     <div class="modal-body">
                         <p></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modUpdateRequired" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Launcher update required</h5>
+                    </div>
+                    <div class="modal-body">
+                        <p>Your current Hunter Reborn Launcher is out of date and is no longer supported.</p>
+                        <p>Please download the latest version <a href="https://github.com/CreCraft-Studios/HunterRebornLauncher/releases" style="color: #f9370d;">Here</a></p>
                     </div>
                 </div>
             </div>
@@ -518,6 +516,20 @@
                 </div>
             </div>
         </div>
+
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div id="notification" class="toast" role="alert">
+                <div class="toast-header">
+                    <strong class="me-auto">Launcher Update Available</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">
+                    There is a new version of Hunter Reborn Launcher.
+                    <br>
+                    It's recommended to install the latest version.
+                </div>
+            </div>
+        </div>
         <script src="https://api-hr.crecraftstudios.com/javascript/API.js" type="application/javascript"></script>
         <script src="/javascript/launcher.js" type="application/javascript"></script>
         <script src="/javascript/account.js" type="application/javascript"></script>
@@ -525,5 +537,45 @@
         <script src="/javascript/store.js" type="application/javascript"></script>
         <script src="/javascript/menu.js" type="application/javascript"></script>
         <!--<script src="/javascript/map.js" type="application/javascript"></script>-->
+        <script>
+            (function(){
+                if (!LAUNCHER.isLauncher())
+                    return;
+
+                if (typeof window.HunterReborn === "undefined")
+                    return;
+
+                HunterReborn.getMinimumSupportedVersion = function() {
+                    return {
+                        major: 1,
+                        minor: 0,
+                        patch: 0
+                    };
+                };
+
+                HunterReborn.getLatestClientVersion = function() {
+                    return {
+                        major: 1,
+                        minor: 0,
+                        patch: 0
+                    };
+                };
+
+                if (HunterReborn.isUpdateRequired()) {
+                    const updateNote = document.getElementById("modUpdateRequired");
+                    const modal = bootstrap.Modal.getOrCreateInstance(updateNote);
+                    modal.show();
+
+                    return;
+                }
+
+                if (HunterReborn.isLauncherOutdated()) {
+                    const toast = document.getElementById("notification");
+                    const boot = bootstrap.Toast.getOrCreateInstance(toast);
+                    boot.show();
+                }
+
+            })();
+        </script>
     </body>
 </html>
