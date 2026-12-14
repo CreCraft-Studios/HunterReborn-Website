@@ -1,126 +1,214 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Hunter Reborn - Keep the hunt alive</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-        <link rel="stylesheet" href="/css/main.css">
-        <link rel="stylesheet" href="/css/store.css">
-        <link rel="stylesheet" href="/css/hunt.css">
-        <link rel="stylesheet" href="/css/map.css">
-        <link rel="icon" type="image/png" href="/images/icon.png">
-    </head>
-    <body>
-        <header style="min-width: 970px;">
-            <div class="text-center" style="margin-bottom: 10px;">
-                <div style="background-color: #000; width: 100%; min-height: 50px;">
-                    <nav id="navLogin" class="navbar navbar-expand-xl mx-auto hr-nav-profile">
-                        <button type="button" id="btn-login" class="btn btn-custom">Signup/Login</button>
-                    </nav>
-                    <nav id="navProfile" class="navbar navbar-expand-xl mx-auto hr-nav-profile" style="display: none;">
-                        <p>gm$ <span id="profileGmsBalance">0</span></p>
-                        <p id="profileDisplayName">{Username}</p>
-                        <button id="btnGameSettings" type="button" class="btn btn-custom" data-bs-title="Game Settings" data-bs-tooltip="tooltip" data-bs-placement="bottom" data-bs-toggle="modal" data-bs-target="#modGameSettings" style="display: none;">
-                            <svg xmlns="https://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear" viewBox="0 0 16 16">
-                                <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/>
-                                <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"/>
-                            </svg>
-                        </button>
-                        <button id="btnLogout" type="button" class="btn btn-custom" data-bs-title="Logout" data-bs-tooltip="tooltip" data-bs-placement="bottom">
+
+<head>
+    <script src="/javascript/CONFIG.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hunter Reborn • Keep the hunt alive | theHunter Classic Revival</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/store.css">
+    <link rel="stylesheet" href="/css/hunt.css">
+    <link rel="stylesheet" href="/css/map.css">
+    <link rel="icon" type="image/png" href="/images/icon.png">
+    <meta name="description" content="Rediscover theHunter Classic with Hunter Reborn, an unofficial community project keeping the classic hunting experience alive. Explore wildlife, hunting reserves and more.">
+    <meta name="keywords" content="Hunter Reborn, theHunter Classic, theHunter Classic revival, hunting simulator, classic hunting game, hunting game">
+    <meta name="author" content="CreCraft Studios">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://hunterreborn.crecraftstudios.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hunter Reborn • Keep the hunt alive | theHunter Classic Revival">
+    <meta property="og:description" content="The classic hunting experience lives on. Discover Hunter Reborn, an unofficial community project preserving the theHunter Classic experience.">
+    <meta property="og:url" content="https://hunterreborn.crecraftstudios.com/">
+    <meta property="og:site_name" content="Hunter Reborn">
+    <meta name="google-site-verification" content="e28P_9BPaEl4lHRJYm3KM21qM8MLL0r_OebOmG4bE4g" />
+</head>
+
+<body>
+    <header style="min-width: 970px;">
+        <div style="text-align: center; height: 50px; background-color: black; color: white;">
+            <p style="margin: 0px;"><strong><i class="bi bi-info-square-fill" style="color: yellow;"></i></strong>  Hunter Reborn is currently in early access and not all features are currently supported. Checkout the roadmap to see current development stages by clicking <a href="https://github.com/orgs/CreCraft-Studios/projects/3/views/2" style="text-decoration: none; color:#f9370d; cursor: pointer;" target="_blank">here</a></p>
+            <p>We've updated the privacy policy. Make sure you read the new privacy policy <a href="/#privacy" style="text-decoration: none; color:#f9370d; cursor: pointer;">here</a>. Section 6.1 is newly added</p>
+        </div>
+        <div class="text-center" style="margin-bottom: 10px;">
+            <div style="background-color: #000; width: 100%; min-height: 50px;">
+                <nav id="navLogin" class="navbar navbar-expand-xl mx-auto hr-nav-profile">
+                    <a class="hr-nav-logo" style="text-decoration: none;" href="/">
+                        <img src="/images/icon.png">
+                        <h4>Hunter Reborn</h4>
+                    </a>
+
+                    <button type="button" id="btn-login" class="btn btn-custom">Signup/Login</button>
+                </nav>
+                <nav id="navProfile" class="navbar navbar-expand-xl mx-auto hr-nav-profile" style="display: none;">
+                    <a class="hr-nav-logo" style="text-decoration: none;" href="/">
+                        <img src="/images/icon.png">
+                        <h4 class="hc-colour">Hunter Reborn</h4>
+                    </a>
+
+                    <div class="hr-nav-profile-container">
+                        <p style="padding-right: 20px;">gm$ <span id="profileGmsBalance">0</span></p>
+                        <a class="hr-nav-profile-container profile">
+                            <img class="profile-avatar">
+                            <p id="profileDisplayName">{Username}</p>
+                        </a>
+                        <div class="dropdown" data-bs-title="Options" data-bs-tooltip="tooltip" data-bs-placement="top">
+                            <button class="btn btn-custom" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-gear"></i>
+                            </button>
+                            <ul class="dropdown-menu" style="">
+                                <div id="btnGameSettings" type="button" class="btn-dropdown-menu" data-bs-toggle="modal" data-bs-target="#modGameSettings"><p>Game Settings</p></div>
+                                <div class="btn-dropdown-menu"><a role="button" href="/#profile-settings/delete"><p>Account Settings</p></a></div>
+                            </ul>
+                        </div>
+                        <button id="btnLogout" type="button" class="btn btn-custom" data-bs-title="Logout"
+                            data-bs-tooltip="tooltip" data-bs-placement="bottom">
                             <i class="bi bi-box-arrow-right"></i>
                         </button>
-                    </nav>
-                </div>
-
-                <nav class="rounded navbar navbar-expand-xl bg-body-tertiary mx-auto hr-nav" style="background-color: #808080fa !important; max-width: 1220px !important;">
-                    <button id="btn-hunt" type="button" class="btn btn-custom btn-hunt">
-                        <span>HUNT NOW</span>
-                    </button>
-                    <a href="#store/0">
-                        <button type="button" class="btn btn-custom btn-store">
-                            <i class="bi bi-cart"></i>STORE
-                        </button>
-                    </a>
-                    <div class="navbar-collapse">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <a class="nav-link hr-nav" href="#news">NEWS</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link hr-nav disabled" aria-disabled="true">COMPETITIONS</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link hr-nav disabled" aria-disabled="true">LEADERBOARDS</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link hr-nav disabled" aria-disabled="true">MISSIONS</a>
-                            </li>
-                        </ul>
                     </div>
                 </nav>
             </div>
-        </header>
-        <main style="min-width: 970px;">
-            <div id="menu-feed" class="main-container container-xl menu-selected">
-                <div class="container">
-                    <div style="overflow: hidden; width: 100%; height: 551px; z-index: 999; position: relative;">
-                        <div class="menu-main-title">
-                            <h1 class="hr-title">Hunter Reborn</h1>
-                            <button type="button" class="btn btn-custom btn-start-game" style="width: 200px; font-size: 15pt;" id="btn-play">
-                                Play
-                            </button>
-                            <p>Keep the hunt alive</p>
-                        </div>
-                        <video playsinline autoplay muted loop>
-                            <source src="https://static-hr.crecraftstudios.com/static/img/landing_page_video.webm" type="video/webm">
-                        </video>
+
+            <nav class="rounded navbar navbar-expand-xl bg-body-tertiary mx-auto hr-nav"
+                style="background-color: #808080fa !important; max-width: 1220px !important;">
+                <button id="btn-hunt" type="button" class="btn btn-custom btn-hunt hc-btn-colour">
+                    <span>HUNT NOW</span>
+                </button>
+                <a href="#store/0">
+                    <button type="button" class="btn btn-custom btn-store">
+                        <i class="bi bi-cart"></i>STORE
+                    </button>
+                </a>
+                <div class="navbar-collapse">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link hr-nav" href="#news">NEWS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link hr-nav disabled" aria-disabled="true">COMPETITIONS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link hr-nav disabled" aria-disabled="true">LEADERBOARDS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link hr-nav disabled" aria-disabled="true">MISSIONS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link hr-nav" href="https://forms.gle/GjqRdFSfsyYepycf8" target="_blank">Report Bug</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link hr-nav" href="https://github.com/orgs/CreCraft-Studios/projects/3/views/2" target="_blank">Road Map</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main style="min-width: 970px;">
+        <section id="menu-feed" class="main-container container-xl menu-selected">
+            <div class="container">
+                <div style="overflow: hidden; width: 100%; height: 551px; z-index: 999; position: relative;">
+                    <div class="menu-main-title">
+                        <h1 class="hr-title hc-colour">Hunter Reborn</h1>
+                        <button type="button" class="btn btn-custom btn-start-game hc-btn-colour"
+                            style="width: 200px; font-size: 15pt;" id="btn-play">
+                            Play
+                        </button>
+                        <p>Keep the hunt alive</p>
                     </div>
-                    <p class="feed-txt">Hunter Reborn is an unofficial community project dedicated to keeping theHunter Classic alive and going. Built from the ground up by CreCraft Studios, Hunter Reborn aims to preserve the classic hunting experience and provide a way for players to continue enjoying the game for years to come.</p>
+                    <video playsinline autoplay muted loop>
+                        <source src="https://static-hr.crecraftstudios.com/static/img/landing_page_video.webm"
+                            type="video/webm">
+                    </video>
+                </div>
+                <p class="feed-txt">Hunter Reborn is an unofficial community project dedicated to keeping theHunter Classic alive and going.
+                    <br>Built from the ground up by CreCraft Studios, development began in July 2026, with Hunter Reborn officially releasing on 13 November 2026.
+                    <br>
+                    <br>
+                    Our goal is to preserve the classic hunting experience and give players a way to continue enjoying the game for years to come.
+                    <br><br>
+                    With 12 huntable reserves and 51 huntable species across the Evergreen Hunting Reserve, there's plenty to explore and hunt.
+                    <br>
+                    Whether you prefer hunting on foot, taking a Jeep out into the wilderness, setting up camp with a tent, or stalking your prey from above in a trusty tree stand, we've got you covered.
+                    <br>
+                    Not sure which weapons or ammunition to use? Don't worry! Our trusty store has you covered, providing useful information on compatible equipment and ammunition, as well as which species can be hunted with each weapon.
+                    <br><br>
+                    <strong>Features</strong>
+                    <br>• 12 huntable reserves
+                    <br>• 51 huntable species
+                    <br>• Drivable vehicles
+                    <br>• Bird hunting
+                    <br>• Deer hunting
+                    <br>• Bear hunting
+                    <br>• Tents, treestands, ground blinds
+                    <br>• Singleplayer
+                    <br><br>
+                    <strong>Store Prices & Harvest Payouts</strong>
+                    <br>
+                    We've made some adjustments to the store prices compared to the original game. All em$ prices have been removed, with the original prices converted from em$ to gm$ at a rate of <strong>1 em$ = 10 gm$</strong>.
+                    <br>
+                    Harvest payouts have also been adjusted. Payouts are currently calculated at <strong>CSS × 2.5</strong> to help compensate for the absence of missions and their associated rewards.
+                    <br>
+                    Once missions are introduced, the increased harvest payout multiplier will be removed and payouts will return to their normal CSS values.
+                </p>
+            </div>
+        </section>
+        <section id="menu-news" class="main-container container-xl" style="display:none;">
+            <h3 class="hr-menu-title">LATEST NEWS</h3>
+            <div class="container">
+                <div id="container-news">
+                    <div style="display: flex; justify-content: center;">
+                        <div class="spinner-border" style="width: 100px; height: 100px; color:#f9370d;"></div>
+                    </div>
                 </div>
             </div>
-            <div id="menu-news" class="main-container container-xl" style="display:none;">
-                <h3 style="padding: 10px; margin: 5px; color: white !important;">LATEST NEWS</h3>
-                <div class="container">
-                    <div>
-                        <div class="row">
-                            <p class="news-title news">Hunter Reborn Has Launched</p>
-                            <p class="news">13 Oct 2026</p>
-                            <p class="news">The wait is over! Hunter Reborn is officially here. Step back into the wilderness, revisit your favourite hunting grounds, and experience the world of theHunter Classic once again.
-                            <br>Built with preservation in mind, Hunter Reborn aims to keep the spirit of the original game alive for both returning hunters and a new generation of players.
-                            <br>Grab your gear, load your rifle, and get ready to hunt. The wilderness is calling!
-                            <br><br><strong>Welcome back, hunters!</strong></p>
+        </section>
+        <section id="menu-store" class="main-container container-xl" style="display:none;">
+            <h3 class="hr-menu-title">STORE</h3>
+            <div class="store-layout">
+                <div class="row">
+                    <div class="toolbar" id="store-sidebar"></div>
+                    <div class="store-content" id="store-catalog">
+                        <div id="store-items"></div>
+                        <div class="btn-toolbar" style="justify-content: center !important;" role="toolbar">
+                            <div class="btn-group me-2" role="group" id="store-btn-group"></div>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div id="menu-store" class="main-container container-xl" style="display:none;">
-                <h3 style="padding:10px; margin:5px; color: white !important;">STORE</h3>
-                <div class="store-layout">
-                    <div class="row">
-                        <div class="toolbar" id="store-sidebar"></div>
-                        <div class="store-content" id="store-catalog">
-                            <div id="store-items"></div>
-                            <div class="btn-toolbar" style="justify-content: center !important;" role="toolbar">
-                                <div class="btn-group me-2" role="group" id="store-btn-group"></div>
-                            </div>
-                        </div>
-                        <div class="store-content" id="store-item-display">
-                            <div class="item-display">
-                                <div class="item-display-inner">
-                                    <div class="item-display-img-holder">
-                                        <img src="https://static-hr.crecraftstudios.com/static/img/items/256/{img-source}" class="item-display-img">
-                                        <div class="item-display-btn">
-                                            <button type="button" style="margin: 0;" class="btn btn-primary store-btn-buy" data-item-id="">BUY</button>
-                                        </div>
+                    <div class="store-content" id="store-item-display">
+                        <div class="item-display">
+                            <div class="item-display-inner">
+                                <div class="item-display-img-holder">
+                                    <img src="" class="item-display-img">
+                                    <div class="item-display-btn">
+                                        <button type="button" style="margin: 0;" class="btn btn-primary store-btn-buy hc-btn-colour"
+                                            data-item-id="">BUY</button>
                                     </div>
-                            <h1 class="item-display-name"></h1>
+                                </div>
+                                <h1 class="item-display-name"></h1>
                                 <div class="item-display-var"></div>
-                                <div class="item-display-data" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="An item's capacity cost indicates how much space it takes up in your inventory when you equip it" style="display: none;"></div>
-                                    <div class="item-display-des-holder">
-                                        <p></p>
+                                <p class="item-display-count" style="color: #f9370d;"></p>
+                                <div class="item-price-container">
+                                    <div class="item-price">
+                                    </div>
+                                </div>
+                                <div class="item-display-data" data-bs-tooltip="tooltip" data-bs-placement="left"
+                                    data-bs-title="An item's capacity cost indicates how much space it takes up in your inventory when you equip it"
+                                    style="display: none;"></div>
+                                <div class="item-display-des-holder">
+                                    <p></p>
+                                </div>
+                                <div class="item-display-fits-info">
+                                    <div class="container text-center" id="item-display-fits">
+                                        <div class="row">
+                                            <div class="col" id="item-display-fits-left"></div>
+                                            <div class="col" id="item-display-fits-right"></div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -128,454 +216,712 @@
                     </div>
                 </div>
             </div>
-            <div id="menu-hunt" class="main-container container-xl" style="display:none;">
-                <div style="padding: 10px; margin: 5px;">
-                    <h3 style="color: white !important;">CREATE SINGLE PLAYER GAME</h3>
-                    <p>Choose where to start your hunting session from. Click on one of the 12 reserve logos below to see a map of the corresponding reserve, and click on the lodges (the house symbols) to learn what species can be found in that area. You can also browse the world's map by clicking and dragging on it and zoom in and out using the mouse wheel.</p>
-                    <p>Some of the world's most magnificent natural environments as well as 45 different species of animals are waiting for you, happy hunting!</p>
-                    <div>
-                        <button class="reserves" data-reserve-id="1" data-idx="0"></button>
-                        <button class="reserves" data-reserve-id="2" data-idx="1"></button>
-                        <button class="reserves" data-reserve-id="3" data-idx="2"></button>
-                        <button class="reserves" data-reserve-id="4" data-idx="3"></button>
-                        <button class="reserves" data-reserve-id="5" data-idx="4"></button>
-                        <button class="reserves" data-reserve-id="6" data-idx="5"></button>
-                        <button class="reserves" data-reserve-id="7" data-idx="6"></button>
-                        <button class="reserves" data-reserve-id="8" data-idx="7"></button>
-                        <button class="reserves" data-reserve-id="9" data-idx="8"></button>
-                        <button class="reserves" data-reserve-id="10" data-idx="9"></button>
-                        <button class="reserves" data-reserve-id="11" data-idx="10"></button>
-                        <button class="reserves" data-reserve-id="12" data-idx="11"></button>
-                    </div>
-                    <div class="container" style="background-color: #1e1e1e !important; height: 100%;">
-                        <div class="row">
-                            <div class="col-2">
-                                <p style="margin-top: 5px; margin-bottom: 5px;">Start Time:</p>
-                                <select id="drp-start-time" class="form-select hunt-time" aria-label="Select start time">
-                                    <option value="0" disabled>0:00</option>
+        </section>
+        <section id="menu-hunt" class="main-container container-xl" style="display:none;">
+            <div style="padding: 10px; margin: 5px;">
+                <h3 style="color: white !important;">CREATE SINGLE PLAYER GAME</h3>
+                <p>Choose where to start your hunting session from. Click on one of the 12 reserve logos below to see a
+                    map of the corresponding reserve, and click on the lodges (the house symbols) to learn what species
+                    can be found in that area. You can also browse the world's map by clicking and dragging on it and
+                    zoom in and out using the mouse wheel.</p>
+                <p>Some of the world's most magnificent natural environments as well as 45 different species of animals
+                    are waiting for you, happy hunting!</p>
+                <div>
+                    <button class="reserves" data-reserve-id="1" data-idx="0"></button>
+                    <button class="reserves" data-reserve-id="2" data-idx="1"></button>
+                    <button class="reserves" data-reserve-id="3" data-idx="2"></button>
+                    <button class="reserves" data-reserve-id="4" data-idx="3"></button>
+                    <button class="reserves" data-reserve-id="5" data-idx="4"></button>
+                    <button class="reserves" data-reserve-id="6" data-idx="5"></button>
+                    <button class="reserves" data-reserve-id="7" data-idx="6"></button>
+                    <button class="reserves" data-reserve-id="8" data-idx="7"></button>
+                    <button class="reserves" data-reserve-id="9" data-idx="8"></button>
+                    <button class="reserves" data-reserve-id="10" data-idx="9"></button>
+                    <button class="reserves" data-reserve-id="11" data-idx="10"></button>
+                    <button class="reserves" data-reserve-id="12" data-idx="11"></button>
+                </div>
+                <div class="container" style="background-color: #1e1e1e !important; height: 100%;">
+                    <div class="row" style="min-height: 530px;">
+                        <div class="col-2">
+                            <p style="margin-top: 5px; margin-bottom: 5px;">Start Time:</p>
+                            <select id="drp-start-time" class="form-select hunt-time" aria-label="Select start time">
+                                <!--<option value="0" disabled>0:00</option>
                                     <option value="1" disabled>1:00</option>
                                     <option value="2" disabled>2:00</option>
                                     <option value="3" disabled>3:00</option>
-                                    <option value="4" disabled>4:00</option>
-                                    <option selected value="5">5:00</option>
-                                    <option value="6">6:00</option>
-                                    <option value="7">7:00</option>
-                                    <option value="8">8:00</option>
-                                    <option value="9">9:00</option>
-                                    <option value="10">10:00</option>
-                                    <option value="11">11:00</option>
-                                    <option value="12">12:00</option>
-                                    <option value="13">13:00</option>
-                                    <option value="14">14:00</option>
-                                    <option value="15">15:00</option>
-                                    <option value="16">16:00</option>
-                                    <option value="17">17:00</option>
-                                    <option value="18">18:00</option>
-                                </select>
-                                <button type="button" class="btn btn-custom btn-start-game" id="btn-start-game">
-                                    <span>Start Game</span>
-                                </button>
-                                <h5 id="reserve-title" style="margin-bottom: 20px;">Whitehart Island</h5>
-                                <div class="d-flex align-items-center">
-                                    <div class="gfx-lodge gfx-icon"></div>
-                                    <p class="mb-0 ms-2">Lodges:</p>
-                                </div>
-                                <div>
-                                    <div class="row">
-                                        <div class="col hunt-lodge-selected">
-                                            <p class="hunt-lodge-name" id="hunt-lodge-1" data-lodge="0">{Lodge Name 1}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col">
-                                            <p class="hunt-lodge-name" id="hunt-lodge-2" data-lodge="1">{Lodge Name 2}</p>
-                                        </div>
+                                    <option value="4" disabled>4:00</option>-->
+                                <option value="5">5:00</option>
+                                <option value="6">6:00</option>
+                                <option value="7">7:00</option>
+                                <option value="8">8:00</option>
+                                <option selected value="9">9:00</option>
+                                <option value="10">10:00</option>
+                                <option value="11">11:00</option>
+                                <option value="12">12:00</option>
+                                <option value="13">13:00</option>
+                                <option value="14">14:00</option>
+                                <option value="15">15:00</option>
+                                <option value="16">16:00</option>
+                                <option value="17">17:00</option>
+                                <option value="18">18:00</option>
+                            </select>
+                            <button type="button" class="btn btn-custom btn-start-game" id="btn-start-game">
+                                <span>Start Game</span>
+                            </button>
+                            <h5 id="reserve-title" style="margin-bottom: 20px;">Whitehart Island</h5>
+                            <div class="d-flex align-items-center">
+                                <div class="gfx-lodge gfx-icon"></div>
+                                <p class="mb-0 ms-2">Lodges:</p>
+                            </div>
+                            <div>
+                                <div class="row">
+                                    <div class="col hunt-lodge-selected">
+                                        <p class="hunt-lodge-name hc-btn-colour" id="hunt-lodge-0" data-lodge="0">{Lodge Name 1}</p>
                                     </div>
                                 </div>
-                                <div class="d-flex align-items-center">
-                                    <div class="gfx-tent gfx-icon"></div>
-                                    <p class="mb-0 ms-2">Tents:</p>
-                                </div>
-                                <p>You don't have any tents in this reserve. Tents that you place in a reserve act as portable spawn points and inventory access points. Get your tents at <a href="/#store" style="color:#f9370d; text-decoration-line: none;">the store</a></p>
-                                <div>
+                                <div class="row">
+                                    <div class="col">
+                                        <p class="hunt-lodge-name hc-btn-colour" id="hunt-lodge-1" data-lodge="1">{Lodge Name 2}</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col" style="padding-right: 0px;">
-                                <div id="map-container">
-                                    <div id="map"></div>
-                                </div>
+                            <div class="d-flex align-items-center">
+                                <div class="gfx-tent gfx-icon"></div>
+                                <p class="mb-0 ms-2">Tents:</p>
                             </div>
+                            <div id="tent_holder"></div>
+                            <p id="tent_text">You don't have any tents in this reserve. Tents that you place in a reserve act as
+                                portable spawn points and inventory access points. Get your tents at <a
+                                    href="/#store/30" style="color:#f9370d; text-decoration-line: none;">the store</a>
+                            </p>
+                            <div>
+                            </div>
+                        </div>
+                        <div class="col" style="padding-right: 0px;">
+                            <div id="map-container"></div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div id="menu-terms" class="main-container container-xl" style="display:none;">
-                <div class="container">
-                    <h3 style="padding: 10px; margin: 5px; color: white !important;">Terms of Use</h3>
-                    <div class="container">
-                            <p><strong>Operated by:</strong> CreCraft Studios</p>
-                                <p><strong>Effective Date:</strong> 11 November 2026</p>
-
-                                <h2>1. Acceptance of Terms</h2>
-                                <p>By accessing or using Hunter Reborn, you agree to these Terms of Use. If you do not agree, you must not use the service.</p>
-                                <p>Hunter Reborn is a free, unofficial game preservation project operated by CreCraft Studios.</p>
-
-                                <h2>2. Accounts</h2>
-                                <p>Users must register an account to access Hunter Reborn. Account registration may use third-party authentication providers, such as Google.</p>
-                                <p>You are responsible for maintaining the security of your account.</p>
-                                <p>You must not share, sell, transfer or allow other individuals to use your account.</p>
-
-                                <h2>3. Rules of Conduct</h2>
-                                <p>The following activities are prohibited:</p>
-                                <ul>
-                                    <li>Using cheats, hacks or unauthorised tools.</li>
-                                    <li>Using modified or unauthorised game clients.</li>
-                                    <li>Exploiting bugs or glitches to gain an unfair advantage.</li>
-                                    <li>Deliberately abusing bugs or vulnerabilities.</li>
-                                    <li>Attempting to compromise, disrupt or gain unauthorised access to our servers or infrastructure.</li>
-                                    <li>Interfering with the normal operation of Hunter Reborn.</li>
-                                </ul>
-                                <p>Violations may result in account suspension or permanent termination.</p>
-
-                                <h2>4. Accounts and Game Progress</h2>
-                                <p>CreCraft Studios reserves the right to suspend or permanently terminate accounts that violate these Terms.</p>
-                                <p>We may also modify, reset or remove accounts, game progress, inventory and other in-game data when necessary.</p>
-                                <p>We do not guarantee that your account or game progress will be permanently retained.</p>
-
-                                <h2>5. Intellectual Property</h2>
-                                <p>Hunter Reborn's original source code, software and infrastructure are the intellectual property of CreCraft Studios.</p>
-                                <p>All original theHunter Classic assets, artwork, images, models, audio, trademarks and other copyrighted materials remain the property of their respective owners, including Expansive Worlds and Avalanche Studios Group.</p>
-                                <p>Hunter Reborn is an unofficial preservation project and is not affiliated with, endorsed by or officially associated with Expansive Worlds or Avalanche Studios Group.</p>
-
-                                <h2>6. Service Availability</h2>
-                                <p>Hunter Reborn is provided free of charge and on an "AS IS" basis.</p>
-                                <p>We do not guarantee that the service will always be available, uninterrupted or free of errors.</p>
-                                <p>CreCraft Studios reserves the right to modify, suspend or permanently discontinue Hunter Reborn at any time.</p>
-                                <p>We are not obligated to maintain or continue operating the service indefinitely.</p>
-
-                                <h2>7. Limitation of Liability</h2>
-                                <p>To the maximum extent permitted by applicable law, CreCraft Studios is not responsible for losses or damages arising from the use or inability to use Hunter Reborn.</p>
-                                <p>This includes, but is not limited to:</p>
-                                <ul>
-                                    <li>Lost accounts or game progress.</li>
-                                    <li>Lost inventory or in-game items.</li>
-                                    <li>Server outages or service interruptions.</li>
-                                    <li>Data loss or corruption.</li>
-                                    <li>Software errors or technical problems.</li>
-                                    <li>Discontinuation of the project.</li>
-                                </ul>
-                                <p>You use Hunter Reborn at your own risk.</p>
-                                <p>Nothing in these Terms excludes rights or guarantees that cannot legally be excluded under applicable law, including the Australian Consumer Law.</p>
-
-                                <h2>8. Changes to These Terms</h2>
-                                <p>CreCraft Studios reserves the right to update these Terms at any time.</p>
-                                <p>Updated Terms will be published through official Hunter Reborn channels. Continued use of Hunter Reborn following changes constitutes acceptance of the updated Terms, where legally permitted.</p>
-
-                                <h2>9. Governing Law</h2>
-                                <p>These Terms are governed by the laws of Victoria, Australia, subject to applicable Commonwealth laws and mandatory consumer protections.</p>
-                    </div>
-                </div>
-            </div>
-            <div id="menu-privacy" class="main-container container-xl" style="display:none;">
-                <div class="container">
-                    <h3 style="padding: 10px; margin: 5px; color: white !important;">Privacy Policy</h3>
-                    <div class="container">
-                        <p><strong>Effective Date: 11 November 2026</strong></p>
-
-                        <h2>1. Introduction</h2>
-
-                        <p>This Privacy Policy explains how CreCraft Studios collects, uses, stores and protects information when you use Hunter Reborn.</p>
-
-                        <p>Hunter Reborn is an unofficial, fan-made preservation project and is not affiliated with or endorsed by Expansive Worlds or Avalanche Studios Group.</p>
-
-                        <p>By using Hunter Reborn, you acknowledge this Privacy Policy.</p>
-
-                        <h2>2. Information We Collect</h2>
-
-                        <p>Hunter Reborn collects and stores the following information:</p>
-
-                        <ul>
-                            <li><strong>Account Information:</strong> When you sign in using a third-party provider such as Google, we receive and store your unique Google account identifier (SUB). We do not receive or store your Google email address, real name or profile picture.</li>
-                            <li><strong>IP Addresses and Server Logs:</strong> Your IP address may be recorded by Cloudflare and our own servers as part of normal network operations, security and troubleshooting.</li>
-                            <li><strong>Game Data:</strong> We store information required to operate the game, including your progress, statistics, inventory, equipment, purchases and other account-related data.</li>
-                        </ul>
-
-                        <h2>3. How We Use Your Information</h2>
-
-                        <p>The information we collect is used to:</p>
-
-                        <ul>
-                            <li>Authenticate users and manage accounts.</li>
-                            <li>Operate Hunter Reborn and provide its gameplay features.</li>
-                            <li>Save and maintain game progress, inventory and statistics.</li>
-                            <li>Process and maintain records of in-game purchases.</li>
-                            <li>Maintain server security and prevent cheating, abuse and unauthorised access.</li>
-                            <li>Investigate bugs, troubleshoot problems and maintain the service.</li>
-                        </ul>
-
-                        <p>We do not use this information for advertising or sell it to third parties.</p>
-
-                        <h2>4. Third-Party Services</h2>
-
-                        <p>Hunter Reborn relies on third-party services to operate.</p>
-
-                        <p>These currently include:</p>
-
-                        <ul>
-                            <li><strong>Google:</strong> Used for account authentication. We receive and store your unique Google account identifier (SUB).</li>
-                            <li><strong>Cloudflare:</strong> Used for network infrastructure and security. Cloudflare may process and log IP addresses and other technical information when you connect to Hunter Reborn.</li>
-                        </ul>
-
-                        <p>These services may process information in accordance with their own privacy policies.</p>
-
-                        <p>We do not otherwise share users' information with unrelated third parties.</p>
-
-                        <h2>5. Data Storage and Retention</h2>
-
-                        <p>Information is stored on infrastructure operated or managed by CreCraft Studios and its service providers.</p>
-
-                        <p>Some server and network logs are retained for approximately 30 days. Other logs may be retained until they are manually cleared.</p>
-
-                        <p>Account information and game data may be retained for as long as necessary to operate Hunter Reborn and maintain user accounts.</p>
-
-                        <h2>6. Account Identification and Personal Information</h2>
-
-                        <p>Hunter Reborn does not collect or store users' real names or email addresses as part of account registration. Accounts are identified using a unique Google account identifier (SUB).</p>
-
-                        <p>Because we do not store a connection between this identifier and a user's real-world identity, we cannot search for or identify an account using a person's name or email address alone. This also applies to manually searching our databases and server logs.</p>
-
-                        <p>We therefore may be unable to locate information associated with an individual unless sufficient account-identifying information is available.</p>
-
-                        <p>Hunter Reborn does not currently provide an automated account deletion feature.</p>
-
-                        <h2>7. Data Security</h2>
-
-                        <p>CreCraft Studios takes reasonable steps to protect information stored and processed by Hunter Reborn.</p>
-
-                        <p>However, no online service or storage system can be guaranteed to be completely secure. We cannot guarantee that information will never be accessed, lost or disclosed through circumstances beyond our reasonable control.</p>
-
-                        <h2>8. Changes to This Privacy Policy</h2>
-
-                        <p>CreCraft Studios may update this Privacy Policy from time to time.</p>
-
-                        <p>Any changes will be published on the Hunter Reborn website. Continued use of Hunter Reborn after changes are published constitutes acknowledgement of the updated policy.</p>
-                    </div>
-                </div>
-            </div>
-        </main>
-        <footer>
+        </section>
+        <section id="menu-terms" class="main-container container-xl" style="display:none;">
             <div class="container">
-                <hr>
-                <div class="row justify-content-between">
+                <h3 class="hr-menu-title">Terms of Use</h3>
+                <div class="container">
+                    <p><strong>Effective Date:</strong> 11 November 2026</p>
+
+                    <h2>1. Acceptance of Terms</h2>
+                    <p>By accessing or using Hunter Reborn, you agree to these Terms of Use. If you do not agree, you
+                        must not use the service.</p>
+                    <p>Hunter Reborn is a free, unofficial game preservation project operated by CreCraft Studios.</p>
+
+                    <h2>2. Accounts</h2>
+                    <p>Users must register an account to access Hunter Reborn. Account registration may use third-party
+                        authentication providers, such as Google.</p>
+                    <p>You are responsible for maintaining the security of your account.</p>
+                    <p>You must not share, sell, transfer or allow other individuals to use your account.</p>
+
+                    <h2>3. Rules of Conduct</h2>
+                    <p>The following activities are prohibited:</p>
+                    <ul>
+                        <li>Using cheats, hacks or unauthorised tools.</li>
+                        <li>Using modified or unauthorised game clients.</li>
+                        <li>Exploiting bugs or glitches to gain an unfair advantage.</li>
+                        <li>Deliberately abusing bugs or vulnerabilities.</li>
+                        <li>Attempting to compromise, disrupt or gain unauthorised access to our servers or
+                            infrastructure.</li>
+                        <li>Interfering with the normal operation of Hunter Reborn.</li>
+                    </ul>
+                    <p>Violations may result in account suspension or permanent termination.</p>
+
+                    <h2>4. Accounts and Game Progress</h2>
+                    <p>CreCraft Studios reserves the right to suspend or permanently terminate accounts that violate
+                        these Terms.</p>
+                    <p>We may also modify, reset or remove accounts, game progress, inventory and other in-game data
+                        when necessary.</p>
+                    <p>We do not guarantee that your account or game progress will be permanently retained.</p>
+
+                    <h2>5. Intellectual Property</h2>
+                    <p>Hunter Reborn's original source code, software and infrastructure are the intellectual property
+                        of CreCraft Studios.</p>
+                    <p>All original theHunter Classic assets, artwork, images, models, audio, trademarks and other
+                        copyrighted materials remain the property of their respective owners, including Expansive Worlds
+                        and Avalanche Studios Group.</p>
+                    <p>Hunter Reborn is an unofficial preservation project and is not affiliated with, endorsed by or
+                        officially associated with Expansive Worlds or Avalanche Studios Group.</p>
+
+                    <h2>6. Service Availability</h2>
+                    <p>Hunter Reborn is provided free of charge and on an "AS IS" basis.</p>
+                    <p>We do not guarantee that the service will always be available, uninterrupted or free of errors.
+                    </p>
+                    <p>CreCraft Studios reserves the right to modify, suspend or permanently discontinue Hunter Reborn
+                        at any time.</p>
+                    <p>We are not obligated to maintain or continue operating the service indefinitely.</p>
+
+                    <h2>7. Limitation of Liability</h2>
+                    <p>To the maximum extent permitted by applicable law, CreCraft Studios is not responsible for losses
+                        or damages arising from the use or inability to use Hunter Reborn.</p>
+                    <p>This includes, but is not limited to:</p>
+                    <ul>
+                        <li>Lost accounts or game progress.</li>
+                        <li>Lost inventory or in-game items.</li>
+                        <li>Server outages or service interruptions.</li>
+                        <li>Data loss or corruption.</li>
+                        <li>Software errors or technical problems.</li>
+                        <li>Discontinuation of the project.</li>
+                    </ul>
+                    <p>You use Hunter Reborn at your own risk.</p>
+                    <p>Nothing in these Terms excludes rights or guarantees that cannot legally be excluded under
+                        applicable law, including the Australian Consumer Law.</p>
+
+                    <h2>8. Changes to These Terms</h2>
+                    <p>CreCraft Studios reserves the right to update these Terms at any time.</p>
+                    <p>Updated Terms will be published through official Hunter Reborn channels. Continued use of Hunter
+                        Reborn following changes constitutes acceptance of the updated Terms, where legally permitted.
+                    </p>
+
+                    <h2>9. Governing Law</h2>
+                    <p>These Terms are governed by the laws of Victoria, Australia, subject to applicable Commonwealth
+                        laws and mandatory consumer protections.</p>
+                </div>
+            </div>
+        </section>
+        <section id="menu-privacy" class="main-container container-xl" style="display:none;">
+            <div class="container">
+                <h3 class="hr-menu-title">Privacy Policy</h3>
+                <div class="container">
+                    <p><strong>Updated on:</strong> 14 December 2026</p>
+
+                    <h2>1. Introduction</h2>
+
+                    <p>This Privacy Policy explains how CreCraft Studios collects, uses, stores and protects information
+                        when you use Hunter Reborn.</p>
+
+                    <p>Hunter Reborn is an unofficial, fan-made preservation project and is not affiliated with or
+                        endorsed by Expansive Worlds or Avalanche Studios Group.</p>
+
+                    <p>By using Hunter Reborn, you acknowledge this Privacy Policy.</p>
+
+                    <h2>2. Information We Collect</h2>
+
+                    <p>Hunter Reborn collects and stores the following information:</p>
+
+                    <ul>
+                        <li><strong>Account Information:</strong> When you sign in using a third-party provider such as
+                            Google, we receive and store your unique Google account identifier (SUB). We do not receive
+                            or store your Google email address, real name or profile picture.</li>
+                        <li><strong>IP Addresses and Server Logs:</strong> Your IP address may be recorded by Cloudflare
+                            and our own servers as part of normal network operations, security and troubleshooting.</li>
+                        <li><strong>Game Data:</strong> We store information required to operate the game, including
+                            your progress, statistics, inventory, equipment, purchases and other account-related data.
+                        </li>
+                    </ul>
+
+                    <h2>3. How We Use Your Information</h2>
+
+                    <p>The information we collect is used to:</p>
+
+                    <ul>
+                        <li>Authenticate users and manage accounts.</li>
+                        <li>Operate Hunter Reborn and provide its gameplay features.</li>
+                        <li>Save and maintain game progress, inventory and statistics.</li>
+                        <li>Process and maintain records of in-game purchases.</li>
+                        <li>Maintain server security and prevent cheating, abuse and unauthorised access.</li>
+                        <li>Investigate bugs, troubleshoot problems and maintain the service.</li>
+                    </ul>
+
+                    <p>We do not use this information for advertising or sell it to third parties.</p>
+
+                    <h2>4. Third-Party Services</h2>
+
+                    <p>Hunter Reborn relies on third-party services to operate.</p>
+
+                    <p>These currently include:</p>
+
+                    <ul>
+                        <li><strong>Google:</strong> Used for account authentication. We receive and store your unique
+                            Google account identifier (SUB).</li>
+                        <li><strong>Cloudflare:</strong> Used for network infrastructure and security. Cloudflare may
+                            process and log IP addresses and other technical information when you connect to Hunter
+                            Reborn.</li>
+                    </ul>
+
+                    <p>These services may process information in accordance with their own privacy policies.</p>
+
+                    <p>We do not otherwise share users' information with unrelated third parties.</p>
+
+                    <h2>5. Data Storage and Retention</h2>
+
+                    <p>Information is stored on infrastructure operated or managed by CreCraft Studios and its service
+                        providers.</p>
+
+                    <p>Server and network logs are retained for approximately 30 days.</p>
+
+                    <p>Account information and game data may be retained for as long as necessary to operate Hunter
+                        Reborn and maintain user accounts.</p>
+
+                    <h2>6. Account Identification and Personal Information</h2>
+
+                    <p>Hunter Reborn does not collect or store users' real names or email addresses as part of account
+                        registration. Accounts are identified using a unique Google account identifier (SUB).</p>
+
+                    <p>Because we do not store a connection between this identifier and a user's real-world identity, we
+                        cannot search for or identify an account using a person's name or email address alone. This also
+                        applies to manually searching our databases and server logs.</p>
+
+                    <p>We therefore may be unable to locate information associated with an individual unless sufficient
+                        account-identifying information is available.</p>
+
+                    <h3>6.1 Account deletion</h3>
+                    <p>
+                    Hunter Reborn allows users to delete their accounts directly through the game.
+                        <br>
+                        <br>
+                    When you submit an account deletion request, the backend automatically deletes all of your account data from our database. This happens immediately and does not require any manual action or approval from our staff.
+                        <br>
+                        <br>
+                    This includes, but is not limited to:</p>
+                    <ul>
+                    <li>Profile data</li>
+                    <li>Trophy shots</li>
+                    <li>Past hunts</li>
+                    <li>Game progress, inventory and statistics</li>
+                    <li>Account information</li>
+                    <li>Identifier Retention</li>
+                    </ul>
+                    <p>
+                    Your account identifier (such as your Google SUB) will also be deleted unless your account is currently banned.
+<br>
+<br>
+                    If your account is currently banned, we will retain your account identifier solely for the purpose of enforcing the ban and preventing you from bypassing it by creating a new account.
+<br>
+<br>
+                    If your account is not banned, your account identifier will be deleted along with all other account data.
+                        <br>
+                        <br>
+                    Once an account has been deleted, the action cannot be undone. If you wish to play Hunter Reborn again, you will need to create a new account.
+                    </p>
+                    <h2>7. Data Security</h2>
+
+                    <p>CreCraft Studios takes reasonable steps to protect information stored and processed by Hunter
+                        Reborn.</p>
+
+                    <p>However, no online service or storage system can be guaranteed to be completely secure. We cannot
+                        guarantee that information will never be accessed, lost or disclosed through circumstances
+                        beyond our reasonable control.</p>
+
+                    <h2>8. Changes to This Privacy Policy</h2>
+
+                    <p>CreCraft Studios may update this Privacy Policy from time to time.</p>
+
+                    <p>Any changes will be published on the Hunter Reborn website. Continued use of Hunter Reborn after
+                        changes are published constitutes acknowledgement of the updated policy.</p>
+                </div>
+            </div>
+        </section>
+        <section id="menu-profile-settings" class="main-container container-xl" style="display: none;">
+            <h3 class="hr-menu-title">Account Settings</h3>
+            <div class="container">
+                <div class="row" id="profile-settings-holder">
                     <div class="col-auto">
-                        <p>Hunter Reborn is an unofficial project, not affiliated with, made, supported, or endorsed by Expansive Worlds or Avalanche Studios Group. All trademarks, copyrights, and other intellectual property belong to their respective rights holders.</p>
+                        <div class="ps-toolbar profile-settings">
+                            <div>
+                                <ul class="ps-sub-cat">
+                                    <li><a class="ps-toolbar-button ps-avatar" role="button" href="#profile-settings/avatar">Avatar</a></li>
+                                    <li><a class="ps-toolbar-button ps-delete" role="button" href="#profile-settings/delete">Delete Account</a></li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-auto">
-                        <p>© 2026 CreCraft Studios · Hunter Reborn is developed and maintained by CreCraft Studios.</p>
-                    </div>
-                    <div class="col-auto">
-                        <a href="#terms" style="color: #f9370d;">Terms of Use</a>
-                        <a href="#privacy" style="color: #f9370d;">Privacy Policy</a>
-                    </div>
-                </div>
-            </div>
-        </footer>
-
-        <div class="modal fade" id="modUsername" data-bs-backdrop="static">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Choose your username</h5>
-                    </div>
-                    <div class="modal-body">
-                        <input type="text" placeholder="Username" aria-label="Username" id="intUsername" style="width: 100%;">
-                        <p id="dnErr"></p>
-                        <button type="button" class="btn btn-primary" id="btnUsernameSave">Save</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="modal fade" id="modPurchase">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title"></h5>
-                    </div>
-                    <div class="modal-body">
-                        <p></p>
+                    <div class="col">
+                        <div class="ps-holder avatar" style="display: none;">
+                            <h3 class="hr-menu-title">Avatar</h3>
+                            <p>This feature is yet to be implemented</p>
+                        </div>
+                        <div class="ps-holder delete" style="display: none;">
+                            <h3 class="hr-menu-title">Delete Account</h3>
+                            <p>This will permanently delete your <strong>Hunter Reborn</strong> account.
+                                <br>
+                                Once confirmed, all of your account data will be immediately and permanently removed from our database, including your harvest, profile, items, and all other associated data.
+                                <br>
+                                <strong style="color: red;">THIS ACTION CANNOT BE UNDONE OR REVERSED.</strong>
+                                <br>
+                                <br>
+                                <strong>Important:</strong> If your account is currently banned, your account provider information may still be retained in our database for ban enforcement purposes, even after requesting account deletion.
+                                <br>
+                                But your other details such as profile, harvest, hunts, etc. will be deleted.
+                                <hr>
+                                <button class="btn btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#modDeleteAccount"><i class="bi bi-trash"></i> Delete Account</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div class="modal fade" id="modUpdateRequired" data-bs-backdrop="static">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Launcher update required</h5>
-                    </div>
-                    <div class="modal-body">
-                        <p>Your current Hunter Reborn Launcher is out of date and is no longer supported.</p>
-                        <p>Please download the latest version <a href="https://github.com/CreCraft-Studios/HunterRebornLauncher/releases" style="color: #f9370d;">Here</a></p>
-                    </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <hr>
+            <div class="row justify-content-between">
+                <div class="col-auto">
+                    <p>Hunter Reborn is an unofficial project, not affiliated with, made, supported, or endorsed by
+                        Expansive Worlds or Avalanche Studios Group. All trademarks, copyrights, and other intellectual
+                        property belong to their respective rights holders.</p>
+                </div>
+                <div class="col-auto">
+                    <p>Hunter Reborn is currently in early access. Not all features are currently implemented and hunter reborn is actively being worked on</p>
+                    <a href="#terms" style="color: #f9370d; margin-right: 10px;">Terms of Use</a>
+                    <a href="#privacy" style="color: #f9370d; margin-right: 10px;">Privacy Policy</a>
+                    <a href="https://github.com/CreCraft-Studios/HunterReborn-Website" style="color: #f9370d;" target="_blank">GitHub</a>
+                    <p>© 2026 CreCraft Studios • AGPL-3.0 Licensed</p>
                 </div>
             </div>
         </div>
+    </footer>
 
-        <div class="modal fade" id="modGameSettings" data-bs-backdrop="static">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Game Settings</h5>
-                    </div>
-                    <div class="modal-body">
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsFullScreen">Full Screen</label>
-                            <input class="form-check-input" type="checkbox" id="gsFullScreen" data-gs-key="fullscreen" data-gs-type="bool">
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsVerticalSync">Vertical Sync</label>
-                            <input class="form-check-input" type="checkbox" id="gsVerticalSync" data-gs-key="vertical_sync" data-gs-type="bool">
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsResolution">Screen Resolution</label>
-                            <select class="form-select" id="gsResolution">
-                            </select>
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsSceneComplex">Scene Complexity</label>
-                            <p>Scene complexity handles vegetation density and render distance. For render distance, Low settings will grant 220m maximum horizontal vision. Medium settings will grant 270m. High/Very High will grant 320m.</p>
-                            <select class="form-select" id="gsSceneComplex" data-gs-key="scene_complexity" data-gs-type="select">
-                                <option value="0">Low</option>
-                                <option value="1">Medium</option>
-                                <option value="2">High</option>
-                                <option value="3">Very High</option>
-                            </select>
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsTexture">Texture Quality</label>
-                            <p>High quality textures requires 512MB video card memory in singleplayer and 768MB in multiplayer.</p>
-                            <select class="form-select" id="gsTexture" data-gs-key="texture_quality" data-gs-type="select">
-                                <option value="0">Low</option>
-                                <option value="1">Medium</option>
-                                <option value="2">High</option>
-                            </select>
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsShadow">Shadow Quality</label>
-                            <select class="form-select" id="gsShadow" data-gs-key="shadow_quality" data-gs-type="select">
-                                <option value="0">Low</option>
-                                <option value="1">Medium</option>
-                                <option value="2">High</option>
-                                <option value="3">Very High</option>
-                            </select>
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsAntiAliasing">Multisample Anti-Aliasing</label>
-                            <select class="form-select" id="gsAntiAliasing" data-gs-key="anti_aliasing" data-gs-type="select">
-                                <option value="0">1x</option>
-                                <option value="1">2x</option>
-                                <option value="2">4x</option>
-                                <option value="3">8x</option>
-                            </select>
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsFilter">Anisotropic Filtering</label>
-                            <select class="form-select" id="gsFilter" data-gs-key="anisotropic_filtering" data-gs-type="select">
-                                <option value="0">off</option>
-                                <option value="1">1x</option>
-                                <option value="2">2x</option>
-                                <option value="3">4x</option>
-                                <option value="4">8x</option>
-                                <option value="5">16x</option>
-                            </select>
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsContextHelp">Contextual Help</label>
-                            <input class="form-check-input" type="checkbox" id="gsContextHelp" data-gs-key="context_help" data-gs-type="bool">
-                        </div>
-                        <hr>
-                        <div class="form-check">
-                            <label class="form-check-label" for="gsExtendedAudio">Extended Audio Memory</label>
-                            <input class="form-check-input" type="checkbox" id="gsExtendedAudio" data-gs-key="audio_memory" data-gs-type="bool">
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-success" id="modGSBTNSave" data-bs-dismiss="modal">Save</button>
-                        <button type="button" class="btn btn-light" data-bs-dismiss="modal" id="modGSBTNCancel">Cancel</button>
-                    </div>
+    <div class="modal fade" id="modUsername" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="dark modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Choose your username</h5>
+                </div>
+                <div class="modal-body">
+                    <input type="text" placeholder="Username" aria-label="Username" id="intUsername"
+                        style="width: 100%;">
+                    <p id="dnErr"></p>
+                    <button type="button" class="btn btn-success" id="btnUsernameSave">Save</button>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="toast-container position-fixed bottom-0 end-0 p-3">
-            <div id="notification" class="toast" role="alert">
-                <div class="toast-header">
-                    <strong class="me-auto">Launcher Update Available</strong>
-                    <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+    <div class="modal fade" id="modPurchase">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="dark modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"></h5>
                 </div>
-                <div class="toast-body">
-                    There is a new version of Hunter Reborn Launcher.
-                    <br>
-                    It's recommended to install the latest version.
+                <div class="modal-body">
+                    <p></p>
                 </div>
             </div>
         </div>
-        <script src="https://api-hr.crecraftstudios.com/javascript/API.js" type="application/javascript"></script>
-        <script src="/javascript/launcher.js" type="application/javascript"></script>
-        <script src="/javascript/account.js" type="application/javascript"></script>
-        <script src="/javascript/main.js" type="application/javascript"></script>
-        <script src="/javascript/store.js" type="application/javascript"></script>
-        <script src="/javascript/menu.js" type="application/javascript"></script>
-        <!--<script src="/javascript/map.js" type="application/javascript"></script>-->
-        <script>
-            (function(){
-                if (!LAUNCHER.isLauncher())
-                    return;
+    </div>
 
-                if (typeof window.HunterReborn === "undefined")
-                    return;
+    <div class="modal fade" id="modUpdateRequired" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="dark modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Launcher update required</h5>
+                </div>
+                <div class="modal-body">
+                    <p>Your current Hunter Reborn Launcher is out of date and is no longer supported.</p>
+                    <p>Please download the latest version 
+                        <a href="https://github.com/CreCraft-Studios/HunterRebornLauncher/releases" style="color: #f9370d;" target="_blank">Here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                HunterReborn.getMinimumSupportedVersion = function() {
-                    return {
-                        major: 1,
-                        minor: 1,
-                        patch: 0
-                    };
+    <div class="modal fade" id="modNews">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="dark modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title news-title news"></h5>
+                </div>
+                <div class="modal-body">
+                    <p class="news date"></p>
+                    <hr>
+                    <p class="news text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modDeleteAccount">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="dark modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Are you sure?</h5>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete your account?
+                        <br>
+                        Once you've deleted your account all of your account data will be immediately and permanently removed from our database and <strong style="color: red;">THIS CANNOT BE UNDONE OR REVERSED</strong>
+                        <br>
+                        <br>
+                        <strong>Important:</strong> If your account is currently banned, your account provider information may still be retained in our database for ban enforcement purposes, even after requesting account deletion.
+                        <br>
+                        But your other details such as profile, harvest, hunts, etc. will be deleted.
+                        <br>
+                        <hr>
+                        To delete your account enter <strong>DELETE-MY-ACCOUNT</strong> in the input field below then click delete
+                        <br>
+                        <strong style="color: red;">REMEBER THIS CANNOT BE UNDONE ONCE YOU'VE CLICKED 'DELETE'</strong>
+                    </p>
+                    <input type="text" id="modInputDelete">
+                    <button type="button" class="btn btn-danger disabled" id="btnDeleteAccount"><i class="bi bi-trash"></i> DELETE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modGameSettings" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="dark modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Game Settings</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsFullScreen">Full Screen</label>
+                        <input class="form-check-input" type="checkbox" id="gsFullScreen" data-gs-key="fullscreen"
+                            data-gs-type="bool">
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsVerticalSync">Vertical Sync</label>
+                        <input class="form-check-input" type="checkbox" id="gsVerticalSync" data-gs-key="vertical_sync"
+                            data-gs-type="bool">
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsResolution">Screen Resolution</label>
+                        <select class="form-select" id="gsResolution">
+                        </select>
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsSceneComplex">Scene Complexity</label>
+                        <p>Scene complexity handles vegetation density and render distance. For render distance, Low
+                            settings will grant 220m maximum horizontal vision. Medium settings will grant 270m.
+                            High/Very High will grant 320m.</p>
+                        <select class="form-select" id="gsSceneComplex" data-gs-key="scene_complexity"
+                            data-gs-type="select">
+                            <option value="0">Low</option>
+                            <option value="1">Medium</option>
+                            <option value="2">High</option>
+                            <option value="3">Very High</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsTexture">Texture Quality</label>
+                        <p>High quality textures requires 512MB video card memory in singleplayer and 768MB in
+                            multiplayer.</p>
+                        <select class="form-select" id="gsTexture" data-gs-key="texture_quality" data-gs-type="select">
+                            <option value="0">Low</option>
+                            <option value="1">Medium</option>
+                            <option value="2">High</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsShadow">Shadow Quality</label>
+                        <select class="form-select" id="gsShadow" data-gs-key="shadow_quality" data-gs-type="select">
+                            <option value="0">Low</option>
+                            <option value="1">Medium</option>
+                            <option value="2">High</option>
+                            <option value="3">Very High</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsAntiAliasing">Multisample Anti-Aliasing</label>
+                        <select class="form-select" id="gsAntiAliasing" data-gs-key="anti_aliasing"
+                            data-gs-type="select">
+                            <option value="0">1x</option>
+                            <option value="1">2x</option>
+                            <option value="2">4x</option>
+                            <option value="3">8x</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsFilter">Anisotropic Filtering</label>
+                        <select class="form-select" id="gsFilter" data-gs-key="anisotropic_filtering"
+                            data-gs-type="select">
+                            <option value="0">off</option>
+                            <option value="1">1x</option>
+                            <option value="2">2x</option>
+                            <option value="3">4x</option>
+                            <option value="4">8x</option>
+                            <option value="5">16x</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsContextHelp">Contextual Help</label>
+                        <input class="form-check-input" type="checkbox" id="gsContextHelp" data-gs-key="context_help"
+                            data-gs-type="bool">
+                    </div>
+                    <hr>
+                    <div class="form-check">
+                        <label class="form-check-label" for="gsExtendedAudio">Extended Audio Memory</label>
+                        <input class="form-check-input" type="checkbox" id="gsExtendedAudio" data-gs-key="audio_memory"
+                            data-gs-type="bool">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="modGSBTNSave"
+                        data-bs-dismiss="modal">Save</button>
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal"
+                        id="modGSBTNCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="notification" class="toast" role="alert">
+            <div class="toast-header">
+                <strong class="me-auto">Launcher Update Available</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                There is a new version of Hunter Reborn Launcher.
+                <br>
+                It's recommended to install the latest version.
+                <br>
+                You can get download the update <a href="https://github.com/CreCraft-Studios/HunterRebornLauncher/releases" target="_blank">here</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        const Animals = Object.freeze({
+            WHITETAIL_DEER_TYPICAL: 0,
+            MULE_DEER_TYPICAL: 1,
+            TURKEY: 2,
+            ROOSEVELT_ELK: 3,
+            COYOTE: 4,
+            FERAL_HOG: 5,
+            BLACKTAIL_DEER_TYPICAL: 6,
+            PHEASANT: 7,
+            MOOSE: 8,
+            BLACK_BEAR: 9,
+            WILD_BOAR: 10,
+            ROE_DEER: 11,
+            RED_DEER: 12,
+            BROWN_BEAR: 13,
+            RED_FOX: 14,
+            MALLARD: 15,
+            CANADA_GOOSE: 16,
+            COTTONTAIL_RABBIT: 17,
+            REINDEER: 18,
+            ALPINE_IBEX: 19,
+            EUROPEAN_RABBIT: 20,
+            RED_KANGAROO: 21,
+            ARCTIC_FOX: 23,
+            BISON: 24,
+            SNOWSHOE_HARE: 25,
+            SITKA_DEER: 26,
+            NORTHERN_PINTAIL: 27,
+            AMERICAN_BLACK_DUCK: 28,
+            GADWALL: 29,
+            POLAR_BEAR: 30,
+            WILLOW_PTARMIGAN: 33,
+            ROCK_PTARMIGAN: 34,
+            WHITE_TAILED_PTARMIGAN: 35,
+            GREY_WOLF: 36,
+            GRIZZLY_BEAR: 37,
+            ROCKY_MOUNTAIN_ELK: 38,
+            BIGHORN_SHEEP: 39,
+            FERAL_GOAT: 40,
+            DALL_SHEEP: 41,
+            WATER_BUFFALO: 42,
+            BOBCAT: 43,
+            RUSA_DEER: 44,
+            SAMBAR_DEER: 45,
+            BANTENG: 46,
+            MAGPIE_GOOSE: 47,
+            EURASIAN_LYNX: 49,
+            WEREWOLF: 50,
+            SNOW_GOOSE: 51,
+            PUMA: 52,
+            ROE_BIT: 53,
+            AXIS_DEER: 54,
+            FALLOW_DEER: 55,
+            WOOD_GROUSE: 57,
+            WENDIGO: 58,
+            WHITETAIL_DEER_NON_TYPICAL: 100,
+            MULE_DEER_NON_TYPICAL: 101,
+            BLACKTAIL_DEER_NON_TYPICAL: 106
+        });
+    </script>
+    <script src="/javascript/API.js" type="application/javascript"></script>
+    <script src="/javascript/launcher.js" type="application/javascript"></script>
+    <script src="/javascript/account.js" type="application/javascript"></script>
+    <script src="/javascript/main.js" type="application/javascript"></script>
+    <script src="/javascript/store.js" type="application/javascript"></script>
+    <script src="/javascript/menu.js" type="application/javascript"></script>
+    <script src="/javascript/map.js" type="application/javascript"></script>
+    <script>
+        (function () {
+            if (!LAUNCHER.isLauncher())
+                return;
+
+            if (typeof window.HunterReborn === "undefined")
+                return;
+
+            HunterReborn.getMinimumSupportedVersion = function () {
+                return {
+                    major: 1,
+                    minor: 2,
+                    patch: 0
                 };
+            };
 
-                HunterReborn.getLatestClientVersion = function() {
-                    return {
-                        major: 1,
-                        minor: 1,
-                        patch: 0
-                    };
+            HunterReborn.getLatestClientVersion = function () {
+                return {
+                    major: 1,
+                    minor: 2,
+                    patch: 0
                 };
+            };
 
-                if (HunterReborn.isUpdateRequired()) {
-                    const updateNote = document.getElementById("modUpdateRequired");
-                    const modal = bootstrap.Modal.getOrCreateInstance(updateNote);
-                    modal.show();
+            if (HunterReborn.isUpdateRequired()) {
+                const updateNote = document.getElementById("modUpdateRequired");
+                const modal = bootstrap.Modal.getOrCreateInstance(updateNote);
+                modal.show();
 
-                    return;
-                }
+                return;
+            }
 
-                if (HunterReborn.isLauncherOutdated()) {
-                    const toast = document.getElementById("notification");
-                    const boot = bootstrap.Toast.getOrCreateInstance(toast);
-                    boot.show();
-                }
+            if (HunterReborn.isLauncherOutdated()) {
+                const toast = document.getElementById("notification");
+                const boot = new bootstrap.Toast(toast, {autohide:false});
+                boot.show();
+            }
 
-            })();
-        </script>
-    </body>
+        })();
+
+        const modal = document.getElementById("modDeleteAccount");
+        modal.addEventListener("shown.bs.modal", ()=>{
+            document.getElementById("modInputDelete").value="";
+        });
+
+        document.getElementById("modInputDelete").addEventListener("input", (e)=>{
+            const input = e.currentTarget;
+            const btn = document.getElementById("btnDeleteAccount");
+            if (input.value==="DELETE-MY-ACCOUNT")
+                btn.classList.remove("disabled");
+            else
+                btn.classList.add("disabled");
+        });
+
+        document.getElementById("btnDeleteAccount").addEventListener("click", async ()=>{
+            if (!confirm("Are you absolutely sure you want to permanently delete your account?\n\nThis is your final warning. This action cannot be undone.")) {
+                alert("Cancelled deleting your account.\n\nYour account is NOT deleted");
+                return;
+            }
+
+            const response = await API.send(API.ENDPOINT.PROFILE.DELETE_ACCOUNT, {delete:document.getElementById("modInputDelete").value});
+            if (response.success) {
+                alert("Account has been deleted");
+                window.location.href=HR.urls.base;
+            }else alert("It appears the server ran into some error when attempting to delete your account.\n\nPlease try again later.");
+        });
+    </script>
+</body>
+
 </html>

@@ -2,7 +2,7 @@
     width:90px;
     height:90px;
 
-    background-image:url('https://static-hr.crecraftstudios.com/static/img/permit_assets/permit_reserves_sprite.png');
+    background-image: var(--hr-static-reserves);
     background-repeat: no-repeat;
     background-position: calc(var(--reserve) * -90px) 0;
     background-color: transparent;
@@ -53,17 +53,6 @@
 .hunt-lodge-name:hover {
     cursor: pointer;
 }
-
-.gfx-icon {
-    width: 16px;
-    height: 16px;
-    background-image: url('https://static-hr.crecraftstudios.com/static/img/mapgfx/icons_11_16.png');
-    flex-shrink: 0;
-    background-repeat: no-repeat;
-}
-
-.gfx-lodge{background-position: 0 -32px;}
-.gfx-tent{background-position: -144px -32px;}
 
 .btn-start-game {
     font-weight: bold !important;

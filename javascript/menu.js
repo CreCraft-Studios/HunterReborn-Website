@@ -1,10 +1,45 @@
 (async function(){
+    let loadedNews=false;
+
     const pages = new Map();
     pages.set("hunt", "menu-hunt");
     pages.set("store", "menu-store");
     pages.set("news", "menu-news");
     pages.set("terms", "menu-terms");
     pages.set("privacy", "menu-privacy");
+    pages.set("profile-settings", "menu-profile-settings");
+
+    const newsCache = new Map();
+
+    function handleSettings() {
+            const path = window.location.hash.split('/')[1] ?? null;
+            if (path!=null) {
+                const holder = document.getElementById("profile-settings-holder");
+                const currentlySelected = holder.querySelector("a.ps-toolbar-button.selected");
+                if (currentlySelected)
+                    currentlySelected.classList.remove("selected");
+                
+
+                const cat = holder.querySelector(`a.ps-toolbar-button.ps-${path}`);
+                if (!cat)
+                    return;
+
+                cat.classList.add("selected");
+
+                const currentlySelectedHolder = holder.querySelector("div.ps-holder.selected");
+                if (currentlySelectedHolder) {
+                    currentlySelectedHolder.classList.remove("selected");
+                    currentlySelectedHolder.style.display="none";
+                }
+
+                const newHolder = holder.querySelector(`div.ps-holder.${path}`);
+                if (!newHolder)
+                    return;
+
+                newHolder.classList.add("selected");
+                newHolder.style.display="block";
+            }
+    }
 
     async function loadPage() {
         const startPage = window.location.hash.substring(1).split('/')[0];
@@ -14,6 +49,9 @@
 
         if (startPage=="store")
             await STORE.handleStore();
+
+        if (startPage == "profile-settings")
+            handleSettings();
 
         if (selectedMenu.id==page)
             return;
@@ -27,6 +65,67 @@
 
         newMenu.classList.add("menu-selected");
         newMenu.style.display="block";
+
+        if (startPage=="news" && !loadedNews) {
+            try {
+                const res = await fetch(`${HR.urls.news}/main.json`);
+                const news = await res.json();
+                const holder = document.createElement("div");
+
+                news.slice(0, 20).forEach(n=>{
+                    const row = document.createElement("div");
+                    const title = document.createElement("p");
+                    const date = document.createElement("p");
+                    const text = document.createElement("P");
+
+                    row.classList.add("row");
+                    title.classList.add("news-title", "news");
+                    title.innerText = n.title;
+
+                    date.classList.add("news");
+                    date.innerText=n.date;
+
+                    text.classList.add("news");
+                    text.innerHTML=n['short-text'];
+
+                    row.addEventListener("click", async ()=>{
+                        try {
+                            const mod = document.getElementById("modNews");
+                            mod.querySelector("h5.news-title").innerText=n.title;
+                            mod.querySelector("p.news.date").innerText=n.date;
+
+                            if (newsCache.has(n.link))
+                                mod.querySelector("p.news.text").innerHTML=newsCache.get(n.link).text;
+                            else {
+                                const newsFetch = await fetch(`${HR.urls.news}/posts/${n.link}.json`);
+                                const newsData = await newsFetch.json();
+                                newsCache.set(n.link, newsData);
+                                mod.querySelector("p.news.text").innerHTML=newsData.text;
+                            }
+
+                            const popup = document.getElementById("modNews");
+                            const modal = bootstrap.Modal.getOrCreateInstance(popup);
+                            modal.show();
+                        } catch(err) {
+                            console.error(err);
+                            alert("Failed to get news data from server");
+                        }
+                    });
+
+                    row.appendChild(title);
+                    row.appendChild(date);
+                    row.appendChild(text);
+                    holder.appendChild(row);
+                });
+                const newsHolder = document.getElementById("container-news");
+                newsHolder.innerHTML="";
+                newsHolder.appendChild(holder);
+
+                loadedNews=true;
+            } catch(err) {
+                console.error(err);
+            }
+        }
     }
 
     window.addEventListener("hashchange", async function() {

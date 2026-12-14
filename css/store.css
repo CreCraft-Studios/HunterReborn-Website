@@ -4,7 +4,8 @@
     min-width: 980px;
 }
 
-.toolbar {
+.toolbar,
+.ps-toolbar {
     height: fit-content;
     width: 220px;
     background: #161616;
@@ -16,7 +17,8 @@
     padding: 0px;
 }
 
-.toolbar-button {
+.toolbar-button,
+.ps-toolbar-button {
     display: block;
     padding: 10px;
     text-decoration: none;
@@ -26,7 +28,8 @@
     font-family: 'Roboto','Helvetica','Arial',sans-serif;
 }
 
-.toolbar-button.selected {
+.toolbar-button.selected,
+.ps-toolbar-button.selected {
     background: #222;
     color: #FFF;
     border-bottom: none;
@@ -38,24 +41,28 @@
     font-weight: bold;
 }
 
-.toolbar .sub-cat {
+.toolbar .sub-cat,
+.ps-sub-cat {
     list-style: none;
     padding: 0;
     background: #202020;
     margin: 0;
 }
 
-.toolbar .sub-cat li {
+.toolbar .sub-cat li,
+.ps-sub-cat {
     line-height: 20px;
 }
 
-.toolbar .sub-cat li a {
+.toolbar .sub-cat li a,
+.ps-sub-cat {
     padding: 7px 0 7px 20px;
     border: none;
     font-size: 16px;
 }
 
-.toolbar .sub-cat li a.active {
+.toolbar .sub-cat li a.active,
+.ps-sub-cat a.selected {
     color: #FFF;
     border-left: 5px solid #F9560D;
     padding-left: 15px;
@@ -188,7 +195,7 @@
     font-size: 15px;
     line-height: 20px;
     margin-top: 3px;
-    color: #777;
+    color: #c1c1c1;
 }
 
 .store-content .store-btn-buy {
@@ -307,7 +314,7 @@
 
 .item-display-img-holder .item-banner-label {
     left: -20px;
-    top: -20px;
+    /*top: -20px;*/
 } 
 
 .item-banner-label .banner-inner {
@@ -341,4 +348,32 @@
     text-shadow: 1px -1px 0 #0d3f6f;
     background-color: #13589d;
     background-image: -webkit-linear-gradient(left, #13589d, #1b7fe1);
+}
+
+.item-display-fits-info img{
+    width: 80px;
+    height: 80px;
+}
+
+.item-display-fits-info img.weapon{width: 100% !important;}
+
+.item-display-fits-info a {
+    color: #BBB;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.item-display-fits-info div {margin-bottom: 20px;}
+
+
+.hr-table tbody td:first-child {
+    text-align: right;
+    padding-left: 10px;
+}
+.hr-table .permitted {color: green;}
+.hr-table .not-allowed {color: red;}
+.hr-table tbody tr {
+    border-style: solid;
+    border-color: #BBB;
+    border-width: 0.5px;
 }

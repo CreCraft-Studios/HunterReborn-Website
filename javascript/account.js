@@ -24,6 +24,8 @@ class Profile {
         this.gms=data.profile.gms;
         this.tokens=data.profile.tokens;
         this.avatar_url=data.profile.avatar_url;
+        this.avatar=data.profile.avatar;
+        this.hostname=data.profile.hostname;
         this.#loggedIn=true;
 
         if (this.displayName==null) {
@@ -35,7 +37,7 @@ class Profile {
                 const res = await API.send(API.ENDPOINT.PROFILE.SET_DISPLAY_NAME, {
                     display_name: name
                 });
-
+                console.log(res);
                 if (res.success) {
                     mod.hide();
                     this.displayName=name;
@@ -53,9 +55,38 @@ class Profile {
         this.updateGmsBalance();
         document.getElementById("navProfile").style='display:flex;';
 
+        const profileImgs = document.querySelectorAll("img.profile-avatar");
+        profileImgs.forEach(i=>{
+            i.src=`${HR.urls.static}/static/img/avatar/${this.avatar}.png`;
+        });
+        document.querySelector("a.hr-nav-profile-container.profile").href=`#profile/${this.hostname}`;
+
         document.getElementById("btnLogout").addEventListener("click", async ()=>{
             await this.logout();
         });
+
+        const inventoryData = await API.send(API.ENDPOINT.PROFILE.GET_INVENTORY);
+
+        if (!inventoryData.success)
+            return;
+
+        this.inventory = inventoryData.inventory;
+        this.inventory.items = JSON.parse(this.inventory.items);
+        this.inventory.deployables = {};
+
+        for(const item of Object.values(this.inventory.items)) {
+            if (item.slot!=23)
+                continue;
+
+            for(const [type, id] of Object.entries(ITEM_TYPES)) {
+                if (id.has(item.item_id)) {
+                    (this.inventory.deployables[type] ??=[]).push(item);
+                    break;
+                }
+            }
+        }
+
+        STORE.loadInvetoryItems();
     }
 
     isLoggedIn() {

@@ -34,3 +34,82 @@
 
     image-rendering: crisp-edges;
 }
+
+.sprite {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-position-y: -0px;
+}
+
+.sprite_32 {
+    width: 32px;
+    height:32px;
+    background-image: var(--hr-static-icons-32);
+}
+
+.sprite_16 {
+    width: 16px;
+    height:16px;
+    background-image: var(--hr-static-icons-16);
+}
+
+.sprite_16.lodge:hover,
+.sprite_32.lodge:hover,
+.sprite_16.tent:hover,
+.sprite_32.tent:hover {cursor: pointer;}
+
+.sprite_32.selected {background-position-y: -32px !important;}
+.sprite_16.selected {background-position-y: -16px !important;}
+
+.sprite_32.lodge,
+.sprite_16.lodge {background-position-x: 0;}
+.sprite_16.campfire {background-position-x: -16px;}
+.sprite_16.tent {background-position-x: -144px;}
+.sprite_16.ground_blind {background-position-x: -160px;}
+.sprite_16.tree_stand {background-position-x: -176px;}
+.sprite_16.tripod {background-position-x: -224px;}
+.sprite_16.decoy {background-position-x: -256px;}
+.sprite_16.water_blind {background-position-x: -272px;}
+.sprite_16.female_turkey_decoy {background-position-x: -288px;}
+.sprite_16.male_turkey_decoy {background-position-x: -304px;}
+.sprite_16.deployable_tower {background-position-x: -320px;}
+.sprite_16.flag_red {background-position-x: -384px;}
+.sprite_16.flag_blue {background-position-x: -400px;}
+.sprite_16.flag_black {background-position-x: -416px;}
+.sprite_16.flag_orange {background-position-x: -432px;}
+.sprite_16.flag_yellow {background-position-x: -448px;}
+.sprite_16.flag_white {background-position-x: -464px;}
+.sprite_16.two_treestand {background-position-x: -496px;}
+.sprite_16.two_tripod {background-position-x: -512px;}/*32*/
+.sprite_16.tripod_rest {background-position-x: -528px;}
+.sprite_16.motion_predator_decoy_double {background-position-x: -560px;}
+.sprite_16.motion_predator_decoy {background-position-x: -576px;}
+.sprite_16.e_caller {background-position-x: -592px;}
+.sprite_16.target {background-position-x: -608px;}
+.sprite_16.mat {background-position-x: -624px;}
+
+
+.sprite_32.campfire {background-position-x: -32px;}
+.sprite_32.tent {background-position-x: -288px;}
+.sprite_32.ground_blind {background-position-x: -320px;}
+.sprite_32.tree_stand {background-position-x: -352px;}
+.sprite_32.tripod {background-position-x: -448px;}
+.sprite_32.decoy {background-position-x: -512px;}
+.sprite_32.water_blind {background-position-x: -544px;}
+.sprite_32.female_turkey_decoy {background-position-x: -576px;}
+.sprite_32.male_turkey_decoy {background-position-x: -608px;}
+.sprite_32.deployable_tower {background-position-x: -640px;}
+.sprite_32.flag_red {background-position-x: -768px;}
+.sprite_32.flag_blue {background-position-x: -800px;}
+.sprite_32.flag_black {background-position-x: -832px;}
+.sprite_32.flag_orange {background-position-x: -864px;}
+.sprite_32.flag_yellow {background-position-x: -896px;}
+.sprite_32.flag_white {background-position-x: -928px;}
+.sprite_32.two_treestand {background-position-x: -992px;}
+.sprite_32.two_tripod {background-position-x: -1024px;}
+.sprite_32.tripod_rest {background-position-x: -1056px;}
+.sprite_32.motion_predator_decoy_double {background-position-x: -1120px;}
+.sprite_32.motion_predator_decoy {background-position-x: -1152px;}
+.sprite_32.e_caller {background-position-x: -1184px;}
+.sprite_32.target {background-position-x: -1216px;}
+.sprite_32.mat {background-position-x: -1248px;}

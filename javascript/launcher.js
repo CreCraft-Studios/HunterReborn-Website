@@ -1,11 +1,10 @@
 LAUNCHER = (function(){
-
     function openHuntMenu() {
         if (!isLauncher()) {
             alert("Download Hunter Reborn Launcher in order to play the game");
             return;
         }
-        window.location.hash="#hunt";
+        window.location.hash="#news";
     }
 
     function isLauncher() {

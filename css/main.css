@@ -7,7 +7,7 @@ html, body {
 }
 
 body {
-    background: url('/images/main_page_background.jpg') no-repeat center 0 #000 !important;
+    background: var(--hr-static-background) no-repeat center 0 #000 !important;
 
     display: flex;
     flex-direction: column;
@@ -72,10 +72,41 @@ main {
     align-items: center;
 }
 
+.hr-nav-logo {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    gap: 10px;
+}
+
+.hr-nav-logo img {
+    width: 32px;
+    height: 32px;
+}
+
+.hr-nav-logo h4 {color: #ff6600; margin: 0px;}
+
 .hr-nav-profile p {
     color: white;
     margin: 0px;
     padding: 0 8px;
+}
+.hr-nav-profile-container {
+    display: flex;
+    align-items: center;
+}
+.hr-nav-profile-container a {
+    text-decoration: none;
+}
+
+.hr-nav-profile-container.profile:hover {
+    cursor: pointer;
+    background-color: #1D1D1D;
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
 }
 
 #profileGmsBalance {
@@ -150,17 +181,62 @@ footer > .container {
     -webkit-text-stroke: 0.5px black;
 }
 
-#modLogin .modal-content,
-#modUsername .modal-content,
-#modPurchase .modal-content,
-#modGameSettings .modal-content,
-#modUpdateRequired .modal-content {
+.dark.modal-content {
     background-color: #111;
     color: #BBB;
 }
+
+#modGSBTNSave,
+#btnUsernameSave {background-color: #f9370d; border-style: none;}
+#modGSBTNSave:hover,
+#modGSBTNSave:active,
+#btnUsernameSave:hover,
+#btnUsernameSave:active {background-color: #e3310a !important;}
+#container-news:hover {cursor:pointer;}
 
 .hr-nav-head {
     flex-wrap: nowarp !important;
     min-width: 970px;
     max-width: 1220px !important;
+}
+
+.btn-dropdown-menu {
+    background-color: #111;
+    color: #BBB;
+    cursor: pointer;
+}
+
+.btn-dropdown-menu:hover,
+.btn-dropdown-menu:active {
+    background-color: #f9370d;
+    color: white;
+}
+
+.dropdown-menu {
+    background-color: #111 !important;
+    margin: 10px;
+    padding: 2.5px;
+    padding-bottom: 5px;
+    font-size: 15pt;
+    width: max-content !important;
+    min-width: max-content !important;
+    white-space: nowrap;
+}
+
+.hr-menu-title {
+    padding: 10px;
+    margin: 5px;
+    color: white !important;
+}
+
+.ps-holder {
+    background-color: #222;
+    padding: 20px;
+}
+.ps-sub-cat {padding: 0px !important;}
+
+#profile-settings-holder .toolbar-button {font-size: 15pt !important;}
+#profile-settings-holder .hr-menu-title {
+    padding-left: 0px !important;
+    margin-left: 0px !important;
 }
