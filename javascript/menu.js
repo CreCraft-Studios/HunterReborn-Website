@@ -74,6 +74,7 @@
 
                 news.slice(0, 20).forEach(n=>{
                     const row = document.createElement("div");
+                    const hr = document.createElement("hr");
                     const title = document.createElement("p");
                     const date = document.createElement("p");
                     const text = document.createElement("P");
@@ -112,6 +113,7 @@
                         }
                     });
 
+                    row.appendChild(hr);
                     row.appendChild(title);
                     row.appendChild(date);
                     row.appendChild(text);
