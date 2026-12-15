@@ -22,7 +22,7 @@ HUNT = (function(){
     ];
 
     const game = {
-        type: 0,//0=lodge,1=tent,3=tent was clicked
+        type: 0,//0=lodge,1=tent,2=tent was clicked
         start_time:0,
         location:0,
         reserve:0,
@@ -413,6 +413,9 @@ HUNT = (function(){
         await Profile.create();
 
         [...document.querySelectorAll('[data-bs-tooltip="tooltip"]')].map(t=>new bootstrap.Tooltip(t));
+
+        if (!LAUNCHER.isLauncher())
+            document.getElementById("btnGameSettings").style.display="none";
     }
 
     document.getElementById("btn-play").addEventListener("click", function(){
