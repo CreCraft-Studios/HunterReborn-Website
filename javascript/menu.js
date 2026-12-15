@@ -95,12 +95,12 @@
                             mod.querySelector("p.news.date").innerText=n.date;
 
                             if (newsCache.has(n.link))
-                                mod.querySelector("p.news.text").innerHTML=newsCache.get(n.link).text;
+                                mod.querySelector("div.news.text").innerHTML=newsCache.get(n.link).text;
                             else {
                                 const newsFetch = await fetch(`${HR.urls.news}/posts/${n.link}.json`);
                                 const newsData = await newsFetch.json();
                                 newsCache.set(n.link, newsData);
-                                mod.querySelector("p.news.text").innerHTML=newsData.text;
+                                mod.querySelector("div.news.text").innerHTML=newsData.text;
                             }
 
                             const popup = document.getElementById("modNews");
