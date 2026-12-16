@@ -158,7 +158,6 @@ HR.navigate = function(path) {
     });
 
     window.addEventListener("pathChanged", async function(e) {
-        console.log(e);
         await loadPage(e.detail);
     });
     
