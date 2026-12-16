@@ -11,6 +11,8 @@ export default {
         url.hash="";
         url.search="";
 
+        const path = (url.replace(/^\//, "").split("/")[0]).toLowerCase();
+
         const HTML = new HTMLRewriter()
         .on('link[rel="canonical"]', {
             element(element) {
@@ -22,6 +24,23 @@ export default {
                 element.setAttribute("content", url.href);
             }
         });
+
+        if (path=="news") {
+            HTML.on('section.main-container.menu-selected', {
+                element(element) {
+                    element.removeAttribute("class");
+                    element.setAttribute("class", "main-container container-xl");
+                    element.setAttribute("style", "display:none;");
+                }
+            })
+            .on("#menu-news", {
+                element(e) {
+                    e.removeAttribute("class");
+                    e.setAttribute("class", "main-container container-xl menu-selected");
+                    e.setAttribute("style", "display:block;");
+                }
+            })
+        }
 
         return HTML.transform(response);
     }
