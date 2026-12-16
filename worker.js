@@ -11,7 +11,7 @@ export default {
         url.hash="";
         url.search="";
 
-        const path = (url.replace(/^\//, "").split("/")[0]).toLowerCase();
+        const path = (url.pathname.replace(/^\//, "").split("/")[0]).toLowerCase();
 
         const HTML = new HTMLRewriter()
         .on('link[rel="canonical"]', {
