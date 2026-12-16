@@ -24,8 +24,8 @@ HR.navigate = function(path) {
 
     const newsCache = new Map();
 
-    function handleSettings() {
-            const path = window.location.pathname.split('/')[1] ?? null;
+    function handleSettings(detail) {
+            const path = detail.path.replace(/^\//, "").split("/")[1] ?? null;
             if (path!=null) {
                 const holder = document.getElementById("profile-settings-holder");
                 const currentlySelected = holder.querySelector("a.ps-toolbar-button.selected");
@@ -64,7 +64,7 @@ HR.navigate = function(path) {
             await STORE.handleStore();
 
         if (startPage == "profile-settings")
-            handleSettings();
+            handleSettings(detail);
 
         if (selectedMenu.id==page)
             return;
@@ -73,8 +73,10 @@ HR.navigate = function(path) {
         selectedMenu.style.display="none";
 
         let newMenu = document.getElementById(page);
-        if (!newMenu || (newMenu.id=="menu-hunt" && !LAUNCHER.isLauncher()))
-            window.location.hash="#news";
+        if (!newMenu || (newMenu.id=="menu-hunt" && !LAUNCHER.isLauncher())) {
+            HR.navigate("news");
+            return;
+        }
 
         newMenu.classList.add("menu-selected");
         newMenu.style.display="block";
