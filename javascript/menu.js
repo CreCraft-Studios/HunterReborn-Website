@@ -25,7 +25,7 @@ HR.navigate = function(path) {
     const newsCache = new Map();
 
     function handleSettings() {
-            const path = window.location.hash.split('/')[1] ?? null;
+            const path = window.location.pathname.split('/')[1] ?? null;
             if (path!=null) {
                 const holder = document.getElementById("profile-settings-holder");
                 const currentlySelected = holder.querySelector("a.ps-toolbar-button.selected");
