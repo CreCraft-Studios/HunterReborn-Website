@@ -1,13 +1,26 @@
+HR.pages = new Map();
+HR.pages.set("hunt", "menu-hunt");
+HR.pages.set("store", "menu-store");
+HR.pages.set("news", "menu-news");
+HR.pages.set("terms", "menu-terms");
+HR.pages.set("privacy", "menu-privacy");
+HR.pages.set("profile-settings", "menu-profile-settings");
+
+HR.navigate = function(path) {
+    history.pushState({}, "", path);
+    const parent = path.replace(/^\//, "").split("/")[0];
+
+    window.dispatchEvent(new CustomEvent("pathChanged", {
+        detail: {
+            path: path,
+            parent: parent,
+            id: HR.pages.get(parent)??null
+        }
+    }));
+};
+
 (async function(){
     let loadedNews=false;
-
-    const pages = new Map();
-    pages.set("hunt", "menu-hunt");
-    pages.set("store", "menu-store");
-    pages.set("news", "menu-news");
-    pages.set("terms", "menu-terms");
-    pages.set("privacy", "menu-privacy");
-    pages.set("profile-settings", "menu-profile-settings");
 
     const newsCache = new Map();
 
@@ -41,11 +54,11 @@
             }
     }
 
-    async function loadPage() {
-        const startPage = window.location.hash.substring(1).split('/')[0];
+    async function loadPage(detail) {
+        const startPage = detail.parent;
 
         const selectedMenu = document.querySelector(".menu-selected");
-        const page = pages.get(startPage) ?? "menu-feed";
+        const page = detail.id !=null ? detail.id : "menu-feed";
 
         if (startPage=="store")
             await STORE.handleStore();
@@ -130,8 +143,24 @@
         }
     }
 
-    window.addEventListener("hashchange", async function() {
-        await loadPage();
+    window.addEventListener("click", function(e){
+        const link = e.target.closest("a");
+
+        if (!link)
+            return;
+
+        if (link.origin!==this.window.location.origin)
+            return;
+
+        e.preventDefault();
+
+        HR.navigate(link.pathname);
     });
-    await loadPage();
+
+    window.addEventListener("pathChanged", async function(e) {
+        console.log(e);
+        await loadPage(e.detail);
+    });
+    
+    HR.navigate(window.location.pathname);
 })();

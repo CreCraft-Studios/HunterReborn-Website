@@ -14,7 +14,7 @@ const STORE = (function(){
 
     const storeCatalogTemplate = `<div class="item">
                                         <div class="item-inner">
-                                                <a class="details-link" data-item-id="" href="#store/item/{id}">
+                                                <a class="details-link" data-item-id="" href="/store/item/{id}">
                                                     <img class="item-image" src="${HR.urls.static}/static/img/items/256/{img-source}">
                                                     <div class="info"></div>
                                                 </a>
@@ -190,7 +190,7 @@ const STORE = (function(){
             button.dataset.categoryChild=child.id;
             button.dataset.parent=parentId;
             button.innerText=child.name;
-            button.href=`#store/${child.id}`;
+            button.href=`/store/${child.id}`;
 
             li.appendChild(button);
             subCat.appendChild(li);
@@ -210,7 +210,7 @@ const STORE = (function(){
             btnToolbar.id=`cat${category.parent.subCategory}`;
             btnToolbar.dataset.category=category.parent.subCategory;
             btnToolbar.dataset.idx=idx;
-            btnToolbar.href=`#store/${category.parent.subCategory}`;
+            btnToolbar.href=`/store/${category.parent.subCategory}`;
             btnToolbar.innerText=category.parent.name;
 
             const wrapper = document.createElement("div");
@@ -218,7 +218,7 @@ const STORE = (function(){
 
             if (category.parent.subCategory==catalog.json.default) {
                 btnToolbar.classList.add("selected");
-                window.location.hash=`#store/${category.parent.subCategory}`;
+                window.location.pathname=`/store/${category.parent.subCategory}`;
                 const subCat = createStoreSubCat(category.children, category.parent.subCategory, `cat${category.parent.subCategory}`);
                 btnToolbar.parentElement.appendChild(subCat);
             }
@@ -314,7 +314,7 @@ const STORE = (function(){
         const name = document.createElement("div");
         const holder = document.createElement("div");
 
-        link.href=`#store/item/${itemId}`;
+        link.href=`/store/item/${itemId}`;
         img.src = `${HR.urls.static}/static/img/items/256/${fitItem.image}.png`;
         name.innerText=fitItem.name;
 
@@ -506,10 +506,10 @@ const STORE = (function(){
     async function handleStore() {
         await init;
 
-        const catId = window.location.hash.substring(7);
+        const catId = window.location.pathname.substring(7);
 
         if (catId.startsWith("item/")) {
-            const itemId = parseInt(window.location.hash.substring(12));
+            const itemId = parseInt(window.location.pathname.substring(12));
             const item = catalog.items[`I_${itemId}`];
             createItemDOM(item);
             document.getElementById("store-catalog").style="display:none";
