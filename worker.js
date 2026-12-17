@@ -32,18 +32,21 @@ export default {
                 newsData = await newsResponse.json();
 
             let news_html_template = `
-            <div class="row">
-                <hr>
-                <p class="news-title" news>{TITLE}</p>
-                <p class="news">{DATE}</p>
-                <p class="news">{TEXT}</p>
-            </div>`;
+            <a href="/news/{LINK}" class="news-item">
+                <div class="row">
+                    <hr>
+                    <p class="news-title" news>{TITLE}</p>
+                    <p class="news">{DATE}</p>
+                    <p class="news">{TEXT}</p>
+                </div>
+            </a>`;
 
             let parent = "<div>";
             newsData.forEach(n=>{
                 parent+= news_html_template.replace("{TITLE}", n.title)
                 .replace("{DATE}", n.date)
-                .replace("{TEXT}", n["short-text"]);
+                .replace("{TEXT}", n["short-text"])
+                .replace("{LINK}", n.link);
             });
             parent+="</div>";
 
@@ -65,6 +68,11 @@ export default {
                     e.setAttribute("class", "loaded");
                 }
             })
+            .on("title", {
+                element(e) {
+                    e.setInnerContent("News | Hunter Reborn • theHunter Classic");
+                }
+            });
         }
 
         return HTML.transform(response);
