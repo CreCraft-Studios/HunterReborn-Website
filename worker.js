@@ -108,7 +108,7 @@ export default {
 
         switch(path) {
             case "news":
-                hideMenu();
+                hideMenu(HTML);
                 await getNews(HTML);
                 break;
             
