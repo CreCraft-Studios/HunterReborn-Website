@@ -83,7 +83,7 @@ HR.navigate = function (path) {
         newMenu.style.display = "block";
 
         if (startPage == "news") {
-            if (detail.path.test(/^\/news\/[0-9_-]+$/)) {
+            if (/^\/news\/[0-9_-]+$/.test(detail.path)) {
 
                 try {
                     const newsContainer = document.getElementById("container-news");
