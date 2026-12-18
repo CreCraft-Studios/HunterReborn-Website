@@ -63,6 +63,12 @@ main {
     margin-bottom: 0px;
     padding-bottom: 0px;
 }
+.news-item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
 
 .hr-nav-profile {
     margin-bottom: 20px;

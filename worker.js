@@ -3,6 +3,7 @@ const PATHS = [
     /^\/news$/,
     /^\/news\/[0-9_-]+$/,
     /^\/store\/item\/\d+$/,
+    /^\/store\/d+$/,
     /^\/privacy$/,
     /^\/terms$/
 ];

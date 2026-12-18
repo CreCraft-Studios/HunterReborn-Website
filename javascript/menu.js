@@ -88,11 +88,14 @@ HR.navigate = function(path) {
                 const holder = document.createElement("div");
 
                 news.slice(0, 20).forEach(n=>{
+                    const a =document.createElement("a");
                     const row = document.createElement("div");
                     const hr = document.createElement("hr");
                     const title = document.createElement("p");
                     const date = document.createElement("p");
                     const text = document.createElement("P");
+
+                    a.classList.add("news-item");
 
                     row.classList.add("row");
                     title.classList.add("news-title", "news");
