@@ -51,8 +51,7 @@ function showMenu(html, id) {
 }
 
 async function getSitemap() {
-    let template = `
-        <?xml version="1.0" encoding="UTF-8"?>
+    let template = `<?xml version="1.0" encoding="UTF-8"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
             <url>
                 <loc>https://hunterreborn.crecraftstudios.com/</loc>
@@ -91,7 +90,7 @@ async function getSitemap() {
     }
 
     template += "</urlset>";
-    return template;
+    return template.trimStart();
 }
 
 async function getNews(html, path) {
