@@ -54,14 +54,15 @@ main {
     flex: 1;
 }
 
-.news-title {
-    color: #f9370d !important;
-    font-weight: bold;
-}
-
 .news {
     margin-bottom: 0px;
     padding-bottom: 0px;
+}
+.news-item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
 }
 
 .hr-nav-profile {
@@ -229,6 +230,11 @@ footer > .container {
     color: white !important;
 }
 
+.news-title {
+    color: #f9370d !important;
+    font-weight: bold;
+}
+
 .ps-holder {
     background-color: #222;
     padding: 20px;
@@ -239,4 +245,8 @@ footer > .container {
 #profile-settings-holder .hr-menu-title {
     padding-left: 0px !important;
     margin-left: 0px !important;
+}
+
+.colour {
+    color: #f9370d;
 }

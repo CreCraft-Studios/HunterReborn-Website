@@ -453,6 +453,7 @@ const STORE = (function(){
         }
 
         window.scrollTo({top:0, behavior: "smooth"});
+        document.title=`${item.name} • Hunter Reborn | theHunter Classic`;
     }
 
     function getItemIds() {
@@ -540,6 +541,7 @@ const STORE = (function(){
         shop.index=0;
         shop.page=0;
         createItems();
+        document.title="Store • Hunter Reborn | theHunter Classic";
     }
 
     function createPagination(totalPages) {

@@ -18,16 +18,35 @@
     <link rel="stylesheet" href="/css/map.css">
     <link rel="icon" type="image/png" href="/images/icon.png">
     <meta name="description" content="Rediscover theHunter Classic with Hunter Reborn, an unofficial community project keeping the classic hunting experience alive. Explore wildlife, hunting reserves and more.">
-    <meta name="keywords" content="Hunter Reborn, theHunter Classic, theHunter Classic revival, hunting simulator, classic hunting game, hunting game">
+    <meta name="keywords" content="Hunter Reborn, theHunter Classic, theHunter Classic revival, hunting simulator, classic hunting game, hunting game, theHunter Reborn">
     <meta name="author" content="CreCraft Studios">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://hunterreborn.crecraftstudios.com/">
+    <link rel="canonical" href="{hr-url}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Hunter Reborn • Keep the hunt alive | theHunter Classic Revival">
     <meta property="og:description" content="The classic hunting experience lives on. Discover Hunter Reborn, an unofficial community project preserving the theHunter Classic experience.">
-    <meta property="og:url" content="https://hunterreborn.crecraftstudios.com/">
+    <meta property="og:url" content="{hr-url}">
     <meta property="og:site_name" content="Hunter Reborn">
     <meta name="google-site-verification" content="e28P_9BPaEl4lHRJYm3KM21qM8MLL0r_OebOmG4bE4g" />
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Hunter Reborn",
+            "alternateName": [
+                "Hunter Reborn theHunter Classic",
+                "theHunter Reborn",
+                "HR",
+                "theHunter Classic Revival",
+                "theHunter Revival"
+            ],
+            "url": "https://hunterreborn.crecraftstudios.com/",
+            "logo": "https://hunterreborn.crecraftstudios.com/images/icon.png",
+            "description": "Rediscover theHunter Classic with Hunter Reborn, an unofficial community project keeping the classic hunting experience alive. Explore wildlife, hunting reserves and more.",
+            "disambiguatingDescription": "An unofficial community preservation project recreating and maintaining theHunter Classic experience."
+        }
+    </script>
 </head>
 
 <body>
@@ -160,7 +179,7 @@
             </div>
         </section>
         <section id="menu-news" class="main-container container-xl" style="display:none;">
-            <h3 class="hr-menu-title">LATEST NEWS</h3>
+            <h3 class="hr-menu-title" id="news-title-main">LATEST NEWS</h3>
             <div class="container">
                 <div id="container-news">
                     <div style="display: flex; justify-content: center;">
@@ -625,7 +644,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="modNews">
+    <!--<div class="modal fade" id="modNews">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="dark modal-content">
                 <div class="modal-header">
@@ -638,7 +657,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>--->
 
     <div class="modal fade" id="modDeleteAccount">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
