@@ -57,7 +57,20 @@ HR.navigate = function (path) {
 
     async function loadNews(detail) {
         try {
+            const newsContainer = document.getElementById("container-news");
+            const news_text = document.getElementById("news-title-main");
             const path = detail.path;
+
+            newsContainer.innerHTML="";
+            const load_holder = document.createElement("div");
+            const spinner = document.createElement("div");
+            spinner.classList.add("spinner-border");
+            spinner.setAttribute("style", "width: 100px; height: 100px; color: #f9370d;");
+            load_holder.setAttribute("style", "display: flex; justify-content: center;");
+            load_holder.appendChild(spinner);
+            newsContainer.appendChild(load_holder);
+
+
             console.log(`Main news size: ${mainNewsCache.size<1} | ${mainNewsCache.size}`);
             if (mainNewsCache.size < 1) {
                 const mainResponse = await fetch(`${HR.urls.news}/main.json`);
@@ -67,7 +80,6 @@ HR.navigate = function (path) {
                 });
             }
 
-            const newsContainer = document.getElementById("container-news");
             console.log(`Pass check: /^\/news\/[0-9_-]+$/ ${/^\/news\/[0-9_-]+$/.test(path)}`);
             if (/^\/news\/[0-9_-]+$/.test(path)) {
                 const newsUrl = path.split("/")[2];
@@ -79,30 +91,31 @@ HR.navigate = function (path) {
                 }
                 console.log("creating elements");
                 const n_row = document.createElement("div");
-                const n_title = document.createElement("p");
                 const n_date = document.createElement("p");
                 const n_text = document.createElement("p");
 
                 n_row.classList.add("row");
-                n_title.classList.add("news-title", "news");
                 n_date.classList.add("news");
                 n_text.classList.add("news");
 
                 const _news = mainNewsCache.get(newsUrl);
 
-                n_title.innerText = _news.title;
                 n_date.innerText = _news.date;
                 n_text.innerHTML = newsCache.get(_news.link).text;
 
-                n_row.appendChild(n_title);
                 n_row.appendChild(n_date);
                 n_row.appendChild(n_text);
+
+                news_text.innerText=_news.title;
+                news_text.classList.add("news-title", "news");
 
                 newsContainer.innerHTML = "";
                 newsContainer.appendChild(n_row);
                 newsContainer.classList.remove("loaded");
                 console.log("added n_row to newsContainer as a child. Should be there, if not then what the hell is going on then");
             } else {
+                news_text.innerText="LATEST NEWS";
+                news_text.classList.remove("news-title", "news");
                 const holder = document.createElement("div");
                 Array.from(mainNewsCache.values()).slice(0, 20).forEach(n => {
                     const a = document.createElement("a");
