@@ -98,9 +98,9 @@ async function loadNews() {
                 holder.appendChild(a);
             });
 
-            newsHolder.innerHTML="";
-            newsHolder.appendChild(holder);
-            newsHolder.classList.remove("loaded");
+            newsContainer.innerHTML="";
+            newsContainer.appendChild(holder);
+            newsContainer.classList.remove("loaded");
         }
     } catch (err) {
         console.error(err);
