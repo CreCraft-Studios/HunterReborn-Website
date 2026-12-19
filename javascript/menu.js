@@ -73,7 +73,7 @@ HR.navigate = function (path) {
                 const newsUrl = path.split("/")[2];
                 console.log(`url: ${newsUrl}\nCache has it? ${newsCache.has(newsUrl)}`);
                 if (!newsCache.has(newsUrl)) {
-                    const newsReponse = await fetch(`${HR.urls.news}/${newsUrl}.json`);
+                    const newsReponse = await fetch(`${HR.urls.news}/posts/${newsUrl}.json`);
                     const newsJson = await newsReponse.json();
                     newsCache.set(newsUrl, newsJson);
                 }
