@@ -12,14 +12,24 @@ function isValidPath(path) {
     return PATHS.some(route => route.test(path));
 }
 
-function  throw404() {
+function throw404() {
     return new Response("Page not found", {
-                status: 404,
-                headers: {
-                    "Content-Type": "text/plain; charset=utf-8",
-                    "X-Robots-Tag": "noindex"
-                }
-            });
+        status: 404,
+        headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "X-Robots-Tag": "noindex"
+        }
+    });
+}
+
+function throw500() {
+    return new Response("Server error", {
+        status: 500,
+        headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "X-Robots-Tag": "noindex"
+        }
+    });
 }
 
 function hideMenu(html) {
@@ -38,6 +48,50 @@ function showMenu(html, id) {
             e.setAttribute("style", "display: block;");
         }
     });
+}
+
+async function getSitemap() {
+    let template = `
+        <?xml version="1.0" encoding="UTF-8"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <url>
+                <loc>https://hunterreborn.crecraftstudios.com/</loc>
+                <priority>1.0</priority>
+            </url>
+            <url>
+                <loc>https://hunterreborn.crecraftstudios.com/privacy</loc>
+                <lastmod>2026-12-14</lastmod>
+                <priority>0.6</priority>
+            </url>
+            <url>
+                <loc>https://hunterreborn.crecraftstudios.com/terms</loc>
+                <lastmod>2026-12-15</lastmod>
+                <priority>0.6</priority>
+            </url>
+            <url>
+                <loc>https://hunterreborn.crecraftstudios.com/news</loc>
+            </url>
+    `;
+    try {
+        const newsResponse = await fetch("https://news-hr.crecraftstudios.com/main.json");
+        if (newsResponse.ok) {
+
+            const news = await newsResponse.json();
+            news.forEach(n => {
+                template += `
+                <url>
+                    <loc>https://hunterreborn.crecraftstudios.com/news/${n.link}</loc>
+                    <lastmod>${n.link}</lastmod>
+                </url>
+            `;
+            });
+        }
+    } catch (err) {
+        console.error("[SITEMAP] Failed to load news so returned sitemap without news articles", err);
+    }
+
+    template += "</urlset>";
+    return template;
 }
 
 async function getNews(html, path) {
@@ -64,12 +118,12 @@ async function getNews(html, path) {
 
             const news_json_selected = await newsReponse.json();
 
-            const article = newsData.find(n=>n.link == newsUrl);
+            const article = newsData.find(n => n.link == newsUrl);
             if (!article)
                 return false;
 
             final_html = news_template.replaceAll("{DATE}", article.date)
-                        .replaceAll("{TEXT}", news_json_selected.text);
+                .replaceAll("{TEXT}", news_json_selected.text);
 
             html.on("#container-news", {
                 element(e) {
@@ -145,6 +199,14 @@ export default {
         url.hash = "";
         url.search = "";
 
+        if (url.pathname === "/sitemap.xml") {
+            return new Response(await getSitemap(), {
+                headers: {
+                    "Content-Type": "application/xml; charset=UTF-8"
+                }
+            });
+        }
+
         const isNav = request.method === "GET" && request.headers.get("Accept")?.includes("text/html");
         if (isNav && !isValidPath(url.pathname))
             return throw404();
@@ -177,10 +239,20 @@ export default {
             case "terms":
                 hideMenu(HTML);
                 showMenu(HTML, "menu-terms");
+                HTML.on("title", {
+                    element(e) {
+                        e.setInnerContent("Terms of Use • Hunter Reborn | theHunter Classic");
+                    }
+                });
                 break;
             case "privacy":
                 hideMenu(HTML);
                 showMenu(HTML, "menu-privacy")
+                HTML.on("title", {
+                    element(e) {
+                        e.setInnerContent("Privacy Policy • Hunter Reborn | theHunter Classic");
+                    }
+                });
                 break;
         }
 

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /profile-settings
+
+Sitemap: https://hunterreborn.crecraftstudios.com/sitemap.xml
