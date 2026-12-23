@@ -1,22 +1,36 @@
+import { templates } from "./TEMPLATES.js";
+
 HR.pages = new Map();
-HR.pages.set("hunt", "menu-hunt");
-HR.pages.set("store", "menu-store");
-HR.pages.set("news", "menu-news");
-HR.pages.set("terms", "menu-terms");
-HR.pages.set("privacy", "menu-privacy");
-HR.pages.set("profile-settings", "menu-profile-settings");
+HR.pages.set("feed", {id:"menu-feed", template: templates.FEED});
+HR.pages.set("hunt", {id: "menu-hunt", template: templates.HUNT});
+HR.pages.set("store", {id: "menu-store", template: templates.STORE});
+HR.pages.set("news", {id: "menu-news", template: templates.NEWS});
+HR.pages.set("terms", {id: "menu-terms", template: templates.TERMS});
+HR.pages.set("privacy", {id:"menu-privacy", template: templates.PRIVACY});
+HR.pages.set("profile-settings", {id:"menu-profile-settings", template: templates.PROFILE_SETTINGS});
+
+function initPage(parentPath) {
+    const obj = HR.pages.get(parentPath) ?? HR.pages.get("feed");
+    if (obj!=null) {
+        const dom = document.getElementById(obj.id);
+        if (dom && !dom.classList.contains("loaded") && !dom.classList.contains("pre-loaded")) {
+            dom.innerHTML = obj.template;
+        }
+    } 
+}
 
 HR.navigate = function (path, push=true) {
     if (push)
         history.pushState({}, "", path);
 
     const parent = path.replace(/^\//, "").split("/")[0];
+    initPage(parent);
 
     window.dispatchEvent(new CustomEvent("pathChanged", {
         detail: {
             path: path,
             parent: parent,
-            id: HR.pages.get(parent) ?? null
+            id: HR.pages.get(parent)?.id ?? null
         }
     }));
 };
@@ -175,9 +189,9 @@ HR.navigate = function (path, push=true) {
         if (selectedMenu?.id == page)
             return;
 
-        document.title="Hunter Reborn • Keep the hunt alive | theHunter Classic";
-        selectedMenu.classList.remove("menu-selected");
-        selectedMenu.style.display = "none";
+        selectedMenu?.classList.remove("menu-selected");
+        if (selectedMenu)
+            selectedMenu.style.display = "none";
 
         let newMenu = document.getElementById(page);
         if (!newMenu || (newMenu.id == "menu-hunt" && !LAUNCHER.isLauncher())) {

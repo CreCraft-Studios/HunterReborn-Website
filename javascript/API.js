@@ -103,6 +103,9 @@ API = (function(){
         }
 
         const res = await fetch(`${HR.urls.api}/${data.Url}`, options);
+        if (!res.ok)
+            return {};
+
         return await res.json();
     }
 
