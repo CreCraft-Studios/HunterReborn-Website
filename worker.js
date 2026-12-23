@@ -57,7 +57,7 @@ function showMenu(html, id) {
 function insertTemplate(html, id, template, description = null) {
     html.on(`#${id}`, {
         element(e) {
-            e.setInnerContent(template);
+            e.setInnerContent(template,{html:true});
             const classes = e.getAttribute("class");
             if (!classes.includes("pre-loaded"))
                 e.setAttribute("class", `${classes} pre-loaded`);
