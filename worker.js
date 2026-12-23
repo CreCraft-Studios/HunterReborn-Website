@@ -59,8 +59,10 @@ function insertTemplate(html, id, template, description = null) {
         element(e) {
             e.setInnerContent(template,{html:true});
             const classes = e.getAttribute("class");
-            if (!classes.includes("pre-loaded"))
-                e.setAttribute("class", `${classes} pre-loaded`);
+            if (classes!=null) {
+                if (!classes.includes("pre-loaded"))
+                    e.setAttribute("class", `${classes} pre-loaded`);
+            }
         }
     });
 
