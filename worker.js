@@ -59,7 +59,7 @@ function insertTemplate(html, id, template, description = null) {
         element(e) {
             e.setInnerContent(template);
             const classes = e.getAttribute("class");
-            if (!classses.includes("pre-loaded"))
+            if (!classes.includes("pre-loaded"))
                 e.setAttribute("class", `${classes} pre-loaded`);
         }
     });
@@ -129,16 +129,25 @@ async function getSitemap() {
             });
         }
 
-        const newestDate = dates.reduce((newest, current) =>
-            current > newest ? current : newest
-        );
-        template += `
+        if (dates.length > 0) {
+            const newestDate = dates.reduce((newest, current) =>
+                current > newest ? current : newest
+            );
+            template += `
+                <url>
+                    <loc>https://hunterreborn.crecraftstudios.com/news</loc>
+                    <lastmod>${newestDate}</lastmod>
+                    <priority>0.7</priority>
+                </url>
+            `;
+        } else {
+            template += `
             <url>
-                <loc>https://hunterreborn.crecraftstudios.com/news</loc>
-                <lastmod>${newestDate}</lastmod>
-                <priority>0.7</priority>
-            </url>
-        `;
+                    <loc>https://hunterreborn.crecraftstudios.com/news</loc>
+                    <priority>0.7</priority>
+                </url>
+            `;
+        }
     } catch (err) {
         console.error("[SITEMAP] Failed to load news so returned sitemap without news articles", err);
     }
@@ -180,12 +189,12 @@ async function getNews(html, path) {
 
             const final_html = templates.NEWS_WORKER.replaceAll("{CONTENT}", news_html);
 
-            setTitle(`${article.title} • Hunter Reborn | theHunter Classic Revival`);
+            setTitle(html, `${article.title} • Hunter Reborn | theHunter Classic Revival`);
             insertTemplate(html, "menu-news", final_html, article["short-text"]);
             showMenu(html, "menu-news");
 
             const article_ld = templates.JSON_LD.NEWS_ARTICLE
-                .replaceAll("{URL", `https://hunterreborn.crecraftstudios.com${path}`)
+                .replaceAll("{URL}", `https://hunterreborn.crecraftstudios.com${path}`)
                 .replaceAll("{NAME}", `${article.title} • Hunter Reborn | theHunter Classic Revival`)
                 .replaceAll("{DESCRIPTION}", article["short-text"])
                 .replaceAll("{PUBLISH-DATE}", article.link);
@@ -314,13 +323,13 @@ export default {
             case "profile-settings":
             case "store":
 
-            HTML.on('meta[name="robot"]', {
-                element(e) {
-                    e.setAttribute("content", "noindex, nofollow");
-                }
-            });
+                HTML.on('meta[name="robots"]', {
+                    element(e) {
+                        e.setAttribute("content", "noindex, nofollow");
+                    }
+                });
 
-            setTitle(HTML, "Hunter Reborn | theHunter Classic Revival");
+                setTitle(HTML, "Hunter Reborn | theHunter Classic Revival");
 
                 break;
             default:
@@ -328,12 +337,12 @@ export default {
                 setTitle(HTML, "Hunter Reborn | theHunter Classic Revival");
                 showMenu(HTML, "menu-feed");
 
-                const feed_ld = templates.JSON_LD.FEED
-                .replaceAll("{TYPE}", "SoftwareApplication")
-                .replaceAll("{NAME}", "Hunter Reborn | theHunter Classic Revival")
-                .replaceAll("{DESCRIPTION}", description.FEED)
-                .replaceAll("{DIS-DESCRIPTION}", "An unofficial community preservation project recreating and maintaining theHunter Classic experience.")
-                .replaceAll("{URL}", url);
+                const feed_ld = templates.JSON_LD.HOME
+                    .replaceAll("{TYPE}", "SoftwareApplication")
+                    .replaceAll("{NAME}", "Hunter Reborn | theHunter Classic Revival")
+                    .replaceAll("{DESCRIPTION}", description.FEED)
+                    .replaceAll("{DIS-DESCRIPTION}", "An unofficial community preservation project recreating and maintaining theHunter Classic experience.")
+                    .replaceAll("{URL}", url);
                 insertTemplate(HTML, "json-ld", feed_ld, null);
         }
 
