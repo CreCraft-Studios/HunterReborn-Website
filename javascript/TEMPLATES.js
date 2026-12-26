@@ -127,7 +127,14 @@ export const templates = Object.freeze({
                 </div>
             </div>`,
 
-    NEWS_WORKER: `<h3 class="hr-menu-title" id="news-title-main">LATEST NEWS</h3>
+    NEWS_WORKER_LATEST: `<h3 class="hr-menu-title" id="news-title-main">LATEST NEWS</h3>
+            <div class="container">
+                <div id="container-news" class="pre-loaded">
+                    {CONTENT}
+                </div>
+            </div>`,
+
+    NEWS_WORKER_ARTICLE: `<h3 class="hr-menu-title news-title news" id="news-title-main">{TITLE}</h3>
             <div class="container">
                 <div id="container-news" class="pre-loaded">
                     {CONTENT}

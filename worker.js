@@ -208,7 +208,8 @@ async function getNews(html, path) {
             news_html = news_template.replaceAll("{DATE}", article.date)
                 .replaceAll("{TEXT}", news_json_selected.text);
 
-            const final_html = templates.NEWS_WORKER.replaceAll("{CONTENT}", news_html);
+            const final_html = templates.NEWS_WORKER_ARTICLE.replaceAll("{CONTENT}", news_html)
+            .replaceAll("{TITLE}", n.title);
 
             setTitle(html, `${article.title} • Hunter Reborn | theHunter Classic Revival`);
             insertTemplate(html, "menu-news", final_html, article["short-text"]);
@@ -248,7 +249,7 @@ async function getNews(html, path) {
             });
             parent += "</div>";
 
-            const full_news_html = templates.NEWS_WORKER.replaceAll("{CONTENT}", parent);
+            const full_news_html = templates.NEWS_WORKER_LATEST.replaceAll("{CONTENT}", parent);
             insertTemplate(html, "menu-news", full_news_html, description.NEWS);
             setTitle(html, "News • Hunter Reborn | theHunter Classic Revival");
             showMenu(html, "menu-news");
