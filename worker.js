@@ -36,10 +36,28 @@ function throw500() {
     });
 }
 
+function addClass(element, className) {
+    const classes = (element.getAttribute("class") || "")
+    .split(/\s+/);
+
+    if (!classes.includes(className))
+        classes.push(className);
+
+    element.setAttribute("class", classes.join(" "));
+}
+
+function removeClass(element, className) {
+    const classes = (element.getAttribute("class") || "")
+    split(/\s+/)
+    .filter(c=> c && c!== className);
+
+    element.setAttribute("class", classes.join(" "));
+}
+
 function hideMenu(html) {
     html.on('section.main-container.menu-selected', {
         element(element) {
-            element.setAttribute("class", "main-container container-xl");
+            removeClass(element, "menu-selected")
             element.setAttribute("style", "display:none;");
         }
     });
@@ -48,7 +66,7 @@ function hideMenu(html) {
 function showMenu(html, id) {
     html.on(`#${id}`, {
         element(e) {
-            e.setAttribute("class", "main-container container-xl menu-selected");
+            addClass(e, "menu-selected");
             e.setAttribute("style", "display: block;");
         }
     });
@@ -58,11 +76,7 @@ function insertTemplate(html, id, template, description = null) {
     html.on(`#${id}`, {
         element(e) {
             e.setInnerContent(template,{html:true});
-            const classes = e.getAttribute("class");
-            if (classes!=null) {
-                if (!classes.includes("pre-loaded"))
-                    e.setAttribute("class", `${classes} pre-loaded`);
-            }
+            addClass(e, "pre-loaded");
         }
     });
 
