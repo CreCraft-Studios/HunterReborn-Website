@@ -218,7 +218,7 @@ const STORE = (function(){
 
             if (category.parent.subCategory==catalog.json.default) {
                 btnToolbar.classList.add("selected");
-                window.location.pathname=`/store/${category.parent.subCategory}`;
+                history.replaceState({}, "", `/store/${category.parent.subCategory}`);
                 const subCat = createStoreSubCat(category.children, category.parent.subCategory, `cat${category.parent.subCategory}`);
                 btnToolbar.parentElement.appendChild(subCat);
             }

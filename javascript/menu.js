@@ -179,6 +179,7 @@ HR.navigate = function (path, push = true) {
 
     async function loadPage(detail) {
         const startPage = detail.parent;
+        initPage(startPage);
 
         const selectedMenu = document.querySelector(".menu-selected");
         const page = detail.id != null ? detail.id : "menu-feed";
