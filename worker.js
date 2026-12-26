@@ -181,7 +181,7 @@ async function getNews(html, path) {
     try {
         const mainNewsResponse = await fetch("https://news-hr.crecraftstudios.com/main.json");
         if (!mainNewsResponse.ok)
-            return;
+            return false;
 
         const newsData = await mainNewsResponse.json();
         let news_html = "";
@@ -209,7 +209,7 @@ async function getNews(html, path) {
                 .replaceAll("{TEXT}", news_json_selected.text);
 
             const final_html = templates.NEWS_WORKER_ARTICLE.replaceAll("{CONTENT}", news_html)
-            .replaceAll("{TITLE}", n.title);
+            .replaceAll("{TITLE}", article.title);
 
             setTitle(html, `${article.title} • Hunter Reborn | theHunter Classic Revival`);
             insertTemplate(html, "menu-news", final_html, article["short-text"]);
@@ -218,7 +218,7 @@ async function getNews(html, path) {
             const article_ld = templates.JSON_LD.NEWS_ARTICLE
                 .replaceAll("{URL}", `https://hunterreborn.crecraftstudios.com${path}`)
                 .replaceAll("{NAME}", `${article.title} • Hunter Reborn | theHunter Classic Revival`)
-                .replaceAll("{DESCRIPTION}", article["short-text"])
+                .replaceAll("{DESCRIPTION}", article.plain_text)
                 .replaceAll("{PUBLISH-DATE}", article.link);
             insertTemplate(html, "json-ld", article_ld, null);
 
