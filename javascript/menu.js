@@ -10,6 +10,7 @@ HR.pages.set("privacy", { id: "menu-privacy", template: templates.PRIVACY, needA
 HR.pages.set("profile-settings", { id: "menu-profile-settings", template: templates.PROFILE_SETTINGS, needAccount:true });
 
 function initPage(parentPath) {
+    console.log(`Call initPage for path: ${parentPath}`);
     const obj = HR.pages.get(parentPath) ?? HR.pages.get("feed");
     if (obj != null) {
         const dom = document.getElementById(obj.id);
@@ -19,8 +20,10 @@ function initPage(parentPath) {
                 return;
             }
 
+            console.log(`Inserting template for path: ${parentPath}`);
             dom.innerHTML = obj.template;
             dom.classList.add("loaded");
+            console.log("Template inserted");
         }
     }
 }
