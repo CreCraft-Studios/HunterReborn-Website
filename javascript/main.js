@@ -360,15 +360,6 @@ HUNT = (function () {
         lodge2.addEventListener("click", () => selectLodge(lodge2, 0));
         document.getElementById("drp-start-time").addEventListener("change", () => updateGameSession());
 
-        document.getElementById("btn-play").addEventListener("click", function () {
-            if (LAUNCHER.isLauncher()) {
-                if (Profile.get().isLoggedIn())
-                    window.location.hash = "#hunt";
-                else document.getElementById("btn-login").click();
-            } else window.location.href = "https://github.com/CreCraft-Studios/HunterRebornLauncher/releases";
-
-        });
-
         if (isHuntInit)
             return;
 

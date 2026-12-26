@@ -75,10 +75,12 @@ export const templates = Object.freeze({
                 <div style="overflow: hidden; width: 100%; height: 551px; z-index: 999; position: relative;">
                     <div class="menu-main-title">
                         <h1 class="hr-title hc-colour">Hunter Reborn</h1>
-                        <button type="button" class="btn btn-custom btn-start-game hc-btn-colour"
-                            style="width: 200px; font-size: 15pt;" id="btn-play">
-                            Play
-                        </button>
+                        <a href="/hunt" data-redirect-url="https://github.com/CreCraft-Studios/HunterRebornLauncher/releases" data-needs-launcher="true" data-account-required="true">
+                            <button type="button" class="btn btn-custom btn-start-game hc-btn-colour"
+                                style="width: 200px; font-size: 15pt;" id="btn-play">
+                                Play
+                            </button>
+                        </a>
                         <p>Keep the hunt alive</p>
                     </div>
                     <video playsinline autoplay muted loop>
