@@ -171,6 +171,7 @@ const STORE = (function(){
             catalog.item_ids.push(item.id);
         }
 
+        console.log("Grabbing store-item-display");
         const display = document.getElementById("store-item-display");
         display.querySelector(".store-btn-buy").addEventListener("click", async (e)=>{await purchaseItem(e)});
     }
