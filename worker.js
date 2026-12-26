@@ -38,7 +38,8 @@ function throw500() {
 
 function addClass(element, className) {
     const classes = (element.getAttribute("class") || "")
-    .split(/\s+/);
+    .split(/\s+/)
+    .filter(Boolean);
 
     if (!classes.includes(className))
         classes.push(className);
@@ -48,10 +49,14 @@ function addClass(element, className) {
 
 function removeClass(element, className) {
     const classes = (element.getAttribute("class") || "")
-    split(/\s+/)
+    .split(/\s+/)
     .filter(c=> c && c!== className);
 
     element.setAttribute("class", classes.join(" "));
+}
+
+function hasClass(element, className) {
+    return (element.getAttribute("class") || "").split(/\s+/).includes(className);
 }
 
 function hideMenu(html) {
@@ -301,7 +306,7 @@ export default {
         switch (path) {
             case "news":
                 hideMenu(HTML);
-                insertTemplate(HTML, "menu-news", templates.NEWS_WORKER, null);
+                //insertTemplate(HTML, "menu-news", templates.NEWS_WORKER, null);
 
                 if (!await getNews(HTML, url.pathname))
                     return throw404();
