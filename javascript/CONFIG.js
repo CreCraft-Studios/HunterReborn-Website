@@ -3,8 +3,8 @@
 
             //Only include the protocol, domain and port. Don't include the following /
             HR.urls = {
-                base: "https://hunterreborn.crecraftstudios.com",
-                api: "https://api-hr.crecraftstudios.com",
+                base: "http://localhost:81",//"https://hunterreborn.crecraftstudios.com",
+                api: "http://localhost:82",//"https://api-hr.crecraftstudios.com",
                 static: "https://static-hr.crecraftstudios.com",
                 news: "https://news-hr.crecraftstudios.com"
             };

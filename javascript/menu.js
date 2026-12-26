@@ -1,29 +1,49 @@
-HR.pages = new Map();
-HR.pages.set("hunt", "menu-hunt");
-HR.pages.set("store", "menu-store");
-HR.pages.set("news", "menu-news");
-HR.pages.set("terms", "menu-terms");
-HR.pages.set("privacy", "menu-privacy");
-HR.pages.set("profile-settings", "menu-profile-settings");
+import { templates } from "./TEMPLATES.js";
 
-HR.navigate = function (path, push=true) {
+HR.pages = new Map();
+HR.pages.set("feed", { id: "menu-feed", template: templates.FEED, needAccount:false });
+HR.pages.set("hunt", { id: "menu-hunt", template: templates.HUNT, needAccount:false });
+HR.pages.set("store", { id: "menu-store", template: templates.STORE, needAccount:false });
+HR.pages.set("news", { id: "menu-news", template: templates.NEWS, needAccount:false });
+HR.pages.set("terms", { id: "menu-terms", template: templates.TERMS, needAccount:false });
+HR.pages.set("privacy", { id: "menu-privacy", template: templates.PRIVACY, needAccount:false});
+HR.pages.set("profile-settings", { id: "menu-profile-settings", template: templates.PROFILE_SETTINGS, needAccount:true });
+
+function initPage(parentPath) {
+    const obj = HR.pages.get(parentPath) ?? HR.pages.get("feed");
+    if (obj != null) {
+        const dom = document.getElementById(obj.id);
+        if (dom && !dom.classList.contains("loaded") && !dom.classList.contains("pre-loaded")) {
+            if (obj.needAccount) {
+                HR.navigate("/");
+                return;
+            }
+
+            dom.innerHTML = obj.template;
+            dom.classList.add("loaded");
+        }
+    }
+}
+
+HR.navigate = function (path, push = true) {
     if (push)
         history.pushState({}, "", path);
 
     const parent = path.replace(/^\//, "").split("/")[0];
+    initPage(parent);
 
     window.dispatchEvent(new CustomEvent("pathChanged", {
         detail: {
             path: path,
             parent: parent,
-            id: HR.pages.get(parent) ?? null
+            id: HR.pages.get(parent)?.id ?? null
         }
     }));
 };
 
 (async function () {
     function handleSettings(detail) {
-        document.title="Hunter Reborn • Keep the hunt alive | theHunter Classic";
+        document.title = "Hunter Reborn • Keep the hunt alive | theHunter Classic";
         const path = detail.path.replace(/^\//, "").split("/")[1] ?? null;
         if (path != null) {
             const holder = document.getElementById("profile-settings-holder");
@@ -75,7 +95,7 @@ HR.navigate = function (path, push=true) {
                 return;
             }
 
-            newsContainer.innerHTML="";
+            newsContainer.innerHTML = "";
             const load_holder = document.createElement("div");
             const spinner = document.createElement("div");
             spinner.classList.add("spinner-border");
@@ -107,15 +127,15 @@ HR.navigate = function (path, push=true) {
                 n_row.appendChild(n_date);
                 n_row.appendChild(n_text);
 
-                news_text.innerText=_news.title;
+                news_text.innerText = _news.title;
                 news_text.classList.add("news-title", "news");
 
                 newsContainer.innerHTML = "";
                 newsContainer.appendChild(n_row);
                 newsContainer.classList.remove("loaded");
-                document.title=`${_news.title} • Hunter Reborn | theHunter Classic`;
+                document.title = `${_news.title} • Hunter Reborn | theHunter Classic`;
             } else {
-                news_text.innerText="LATEST NEWS";
+                news_text.innerText = "LATEST NEWS";
                 news_text.classList.remove("news-title", "news");
                 const holder = document.createElement("div");
                 Array.from(mainNewsCache.values()).slice(0, 20).forEach(n => {
@@ -150,7 +170,7 @@ HR.navigate = function (path, push=true) {
                 newsContainer.innerHTML = "";
                 newsContainer.appendChild(holder);
                 newsContainer.classList.remove("loaded");
-                document.title="News • Hunter Reborn | theHunter Classic";
+                document.title = "News • Hunter Reborn | theHunter Classic";
             }
         } catch (err) {
             console.error(err);
@@ -175,9 +195,9 @@ HR.navigate = function (path, push=true) {
         if (selectedMenu?.id == page)
             return;
 
-        document.title="Hunter Reborn • Keep the hunt alive | theHunter Classic";
-        selectedMenu.classList.remove("menu-selected");
-        selectedMenu.style.display = "none";
+        selectedMenu?.classList.remove("menu-selected");
+        if (selectedMenu)
+            selectedMenu.style.display = "none";
 
         let newMenu = document.getElementById(page);
         if (!newMenu || (newMenu.id == "menu-hunt" && !LAUNCHER.isLauncher())) {
@@ -195,15 +215,31 @@ HR.navigate = function (path, push=true) {
         if (!link || link.origin !== this.window.location.origin)
             return;
 
-        if (link.target==="_blank" || link.hasAttribute("download"))
+        if (link.target === "_blank" || link.hasAttribute("download"))
             return;
 
         e.preventDefault();
 
+        if (link.hasAttribute("data-needs-launcher") && !LAUNCHER.isLauncher()) {
+            if (link.hasAttribute("data-redirect-url")) {
+                const newUrl = new URL(link.dataset.redirectUrl);
+                if (link.origin !== newUrl.origin)
+                    this.window.location.href = newUrl.href;
+                else HR.navigate(newUrl.pathname);
+            }
+
+            return;
+        }
+
+        if (link.hasAttribute("data-account-required") && !Profiler.get().isLoggedIn()) {
+            this.alert("Need to login first");
+            return;
+        }
+
         HR.navigate(link.pathname);
     });
 
-    window.addEventListener("popstate", async function(){
+    window.addEventListener("popstate", async function () {
         HR.navigate(window.location.pathname, false);
     });
 
