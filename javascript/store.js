@@ -234,10 +234,10 @@ const STORE = (function(){
         }
     }
 
-    const init = (async function() {
+    async function init() {
         await initCatalog();
         await initStore();
-    })();
+    }
 
     function isGun(itemId) {
         return (catalog.categories["0"].includes(itemId)
@@ -506,7 +506,7 @@ const STORE = (function(){
     }
 
     async function handleStore() {
-        await init;
+        await init();
 
         const catId = window.location.pathname.substring(7);
 
