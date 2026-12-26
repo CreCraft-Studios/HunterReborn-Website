@@ -1,19 +1,24 @@
 import { templates } from "./TEMPLATES.js";
 
 HR.pages = new Map();
-HR.pages.set("feed", { id: "menu-feed", template: templates.FEED });
-HR.pages.set("hunt", { id: "menu-hunt", template: templates.HUNT });
-HR.pages.set("store", { id: "menu-store", template: templates.STORE });
-HR.pages.set("news", { id: "menu-news", template: templates.NEWS });
-HR.pages.set("terms", { id: "menu-terms", template: templates.TERMS });
-HR.pages.set("privacy", { id: "menu-privacy", template: templates.PRIVACY });
-HR.pages.set("profile-settings", { id: "menu-profile-settings", template: templates.PROFILE_SETTINGS });
+HR.pages.set("feed", { id: "menu-feed", template: templates.FEED, needAccount:false });
+HR.pages.set("hunt", { id: "menu-hunt", template: templates.HUNT, needAccount:false });
+HR.pages.set("store", { id: "menu-store", template: templates.STORE, needAccount:false });
+HR.pages.set("news", { id: "menu-news", template: templates.NEWS, needAccount:false });
+HR.pages.set("terms", { id: "menu-terms", template: templates.TERMS, needAccount:false });
+HR.pages.set("privacy", { id: "menu-privacy", template: templates.PRIVACY, needAccount:false});
+HR.pages.set("profile-settings", { id: "menu-profile-settings", template: templates.PROFILE_SETTINGS, needAccount:true });
 
 function initPage(parentPath) {
     const obj = HR.pages.get(parentPath) ?? HR.pages.get("feed");
     if (obj != null) {
         const dom = document.getElementById(obj.id);
         if (dom && !dom.classList.contains("loaded") && !dom.classList.contains("pre-loaded")) {
+            if (obj.needAccount) {
+                HR.navigate("/");
+                return;
+            }
+
             dom.innerHTML = obj.template;
             dom.classList.add("loaded");
         }
