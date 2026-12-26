@@ -217,7 +217,7 @@ HR.navigate = function (path, push = true) {
 
         if (link.hasAttribute("data-needs-launcher") && !LAUNCHER.isLauncher()) {
             if (link.hasAttribute("data-redirect-url")) {
-                const newUrl = new URL(link.dataset.redirect_url);
+                const newUrl = new URL(link.dataset.redirectUrl);
                 if (link.origin !== newUrl.origin)
                     this.window.location.href = newUrl.href;
                 else HR.navigate(newUrl.pathname);
