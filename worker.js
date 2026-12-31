@@ -212,7 +212,7 @@ async function getNews(html, path) {
             .replaceAll("{TITLE}", article.title);
 
             setTitle(html, `${article.title} • Hunter Reborn | theHunter Classic Revival`);
-            insertTemplate(html, "menu-news", final_html, article["short-text"]);
+            insertTemplate(html, "menu-news", final_html, article.plain_text);
             showMenu(html, "menu-news");
 
             const article_ld = templates.JSON_LD.NEWS_ARTICLE
