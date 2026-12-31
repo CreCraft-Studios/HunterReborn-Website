@@ -18,7 +18,8 @@
     <link rel="stylesheet" href="/css/map.css">
     <link rel="icon" type="image/png" href="/images/icon.png">
     <meta name="description" content="{DESCRIPTION}">
-    <meta name="keywords" content="Hunter Reborn, theHunter Classic, theHunter Classic revival, hunting simulator, classic hunting game, hunting game, theHunter Reborn">
+    <meta name="keywords"
+        content="Hunter Reborn, theHunter Classic, theHunter Classic revival, hunting simulator, classic hunting game, hunting game, theHunter Reborn">
     <meta name="author" content="CreCraft Studios">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{URL}">
@@ -35,8 +36,15 @@
 <body>
     <header style="min-width: 970px;">
         <div style="text-align: center; height: 50px; background-color: black; color: white;">
-            <p style="margin: 0px;"><strong><i class="bi bi-info-square-fill" style="color: yellow;"></i></strong>  Hunter Reborn is currently in early access and not all features are currently supported. Checkout the roadmap to see current development stages by clicking <a href="https://github.com/orgs/CreCraft-Studios/projects/3/views/2" style="text-decoration: none; color:#f9370d; cursor: pointer;" target="_blank">here</a></p>
-            <p>We've updated the <a href="/privacy" style="text-decoration: none; color:#f9370d; cursor: pointer;">Privacy Policy</a> and <a href="/terms" style="text-decoration: none; color:#f9370d; cursor: pointer;">Terms of Use</a>. Recommend you read them before continuing to use Hunter Reborn.</p>
+            <p style="margin: 0px;"><strong><i class="bi bi-info-square-fill" style="color: yellow;"></i></strong>
+                Hunter Reborn is currently in early access and not all features are currently supported. Checkout the
+                roadmap to see current development stages by clicking <a
+                    href="https://github.com/orgs/CreCraft-Studios/projects/3/views/2"
+                    style="text-decoration: none; color:#f9370d; cursor: pointer;" target="_blank">here</a></p>
+            <p>We've updated the <a href="/privacy"
+                    style="text-decoration: none; color:#f9370d; cursor: pointer;">Privacy Policy</a> and <a
+                    href="/terms" style="text-decoration: none; color:#f9370d; cursor: pointer;">Terms of Use</a>.
+                Recommend you read them before continuing to use Hunter Reborn.</p>
         </div>
         <div class="text-center" style="margin-bottom: 10px;">
             <div style="background-color: #000; width: 100%; min-height: 50px;">
@@ -65,8 +73,13 @@
                                 <i class="bi bi-gear"></i>
                             </button>
                             <ul class="dropdown-menu" style="">
-                                <div id="btnGameSettings" type="button" class="btn-dropdown-menu" data-bs-toggle="modal" data-bs-target="/modGameSettings"><p>Game Settings</p></div>
-                                <div class="btn-dropdown-menu"><a role="button" href="/profile-settings/delete"><p>Account Settings</p></a></div>
+                                <div id="btnGameSettings" type="button" class="btn-dropdown-menu" data-bs-toggle="modal"
+                                    data-bs-target="/modGameSettings">
+                                    <p>Game Settings</p>
+                                </div>
+                                <div class="btn-dropdown-menu"><a role="button" href="/profile-settings/delete">
+                                        <p>Account Settings</p>
+                                    </a></div>
                             </ul>
                         </div>
                         <button id="btnLogout" type="button" class="btn btn-custom" data-bs-title="Logout"
@@ -102,10 +115,13 @@
                             <a class="nav-link hr-nav disabled" aria-disabled="true">MISSIONS</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link hr-nav" href="https://forms.gle/GjqRdFSfsyYepycf8" target="_blank">Report Bug</a>
+                            <a class="nav-link hr-nav" href="https://forms.gle/GjqRdFSfsyYepycf8" target="_blank">Report
+                                Bug</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link hr-nav" href="https://github.com/orgs/CreCraft-Studios/projects/3/views/2" target="_blank">Road Map</a>
+                            <a class="nav-link hr-nav"
+                                href="https://github.com/orgs/CreCraft-Studios/projects/3/views/2" target="_blank">Road
+                                Map</a>
                         </li>
                     </ul>
                 </div>
@@ -131,209 +147,18 @@
                         property belong to their respective rights holders.</p>
                 </div>
                 <div class="col-auto">
-                    <p>Hunter Reborn is currently in early access. Not all features are currently implemented and hunter reborn is actively being worked on</p>
+                    <p>Hunter Reborn is currently in early access. Not all features are currently implemented and hunter
+                        reborn is actively being worked on</p>
                     <a href="/terms" style="color: #f9370d; margin-right: 10px;">Terms of Use</a>
                     <a href="/privacy" style="color: #f9370d; margin-right: 10px;">Privacy Policy</a>
-                    <a href="https://github.com/CreCraft-Studios/HunterReborn-Website" style="color: #f9370d;" target="_blank">GitHub</a>
+                    <a href="https://github.com/CreCraft-Studios/HunterReborn-Website" style="color: #f9370d;"
+                        target="_blank">GitHub</a>
                     <p>© 2026 CreCraft Studios • AGPL-3.0 Licensed</p>
                 </div>
             </div>
         </div>
     </footer>
-
-    <div class="modal fade" id="modUsername" data-bs-backdrop="static">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <div class="dark modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Choose your username</h5>
-                </div>
-                <div class="modal-body">
-                    <input type="text" placeholder="Username" aria-label="Username" id="intUsername"
-                        style="width: 100%;">
-                    <p id="dnErr"></p>
-                    <button type="button" class="btn btn-success" id="btnUsernameSave">Save</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="modPurchase">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <div class="dark modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title"></h5>
-                </div>
-                <div class="modal-body">
-                    <p></p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="modUpdateRequired" data-bs-backdrop="static">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <div class="dark modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Launcher update required</h5>
-                </div>
-                <div class="modal-body">
-                    <p>Your current Hunter Reborn Launcher is out of date and is no longer supported.</p>
-                    <p>Please download the latest version 
-                        <a href="https://github.com/CreCraft-Studios/HunterRebornLauncher/releases" style="color: #f9370d;" target="_blank">Here</a>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="modDeleteAccount">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="dark modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Are you sure?</h5>
-                </div>
-                <div class="modal-body">
-                    <p>Are you sure you want to delete your account?
-                        <br>
-                        Once you've deleted your account all of your account data will be immediately and permanently removed from our database and <strong style="color: red;">THIS CANNOT BE UNDONE OR REVERSED</strong>
-                        <br>
-                        <br>
-                        <strong>Important:</strong> If your account is currently banned, your account provider information may still be retained in our database for ban enforcement purposes, even after requesting account deletion.
-                        <br>
-                        But your other details such as profile, harvest, hunts, etc. will be deleted.
-                        <br>
-                        <hr>
-                        To delete your account enter <strong>DELETE-MY-ACCOUNT</strong> in the input field below then click delete
-                        <br>
-                        <strong style="color: red;">REMEBER THIS CANNOT BE UNDONE ONCE YOU'VE CLICKED 'DELETE'</strong>
-                    </p>
-                    <input type="text" id="modInputDelete">
-                    <button type="button" class="btn btn-danger disabled" id="btnDeleteAccount"><i class="bi bi-trash"></i> DELETE</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="modGameSettings" data-bs-backdrop="static">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <div class="dark modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Game Settings</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsFullScreen">Full Screen</label>
-                        <input class="form-check-input" type="checkbox" id="gsFullScreen" data-gs-key="fullscreen"
-                            data-gs-type="bool">
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsVerticalSync">Vertical Sync</label>
-                        <input class="form-check-input" type="checkbox" id="gsVerticalSync" data-gs-key="vertical_sync"
-                            data-gs-type="bool">
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsResolution">Screen Resolution</label>
-                        <select class="form-select" id="gsResolution">
-                        </select>
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsSceneComplex">Scene Complexity</label>
-                        <p>Scene complexity handles vegetation density and render distance. For render distance, Low
-                            settings will grant 220m maximum horizontal vision. Medium settings will grant 270m.
-                            High/Very High will grant 320m.</p>
-                        <select class="form-select" id="gsSceneComplex" data-gs-key="scene_complexity"
-                            data-gs-type="select">
-                            <option value="0">Low</option>
-                            <option value="1">Medium</option>
-                            <option value="2">High</option>
-                            <option value="3">Very High</option>
-                        </select>
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsTexture">Texture Quality</label>
-                        <p>High quality textures requires 512MB video card memory in singleplayer and 768MB in
-                            multiplayer.</p>
-                        <select class="form-select" id="gsTexture" data-gs-key="texture_quality" data-gs-type="select">
-                            <option value="0">Low</option>
-                            <option value="1">Medium</option>
-                            <option value="2">High</option>
-                        </select>
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsShadow">Shadow Quality</label>
-                        <select class="form-select" id="gsShadow" data-gs-key="shadow_quality" data-gs-type="select">
-                            <option value="0">Low</option>
-                            <option value="1">Medium</option>
-                            <option value="2">High</option>
-                            <option value="3">Very High</option>
-                        </select>
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsAntiAliasing">Multisample Anti-Aliasing</label>
-                        <select class="form-select" id="gsAntiAliasing" data-gs-key="anti_aliasing"
-                            data-gs-type="select">
-                            <option value="0">1x</option>
-                            <option value="1">2x</option>
-                            <option value="2">4x</option>
-                            <option value="3">8x</option>
-                        </select>
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsFilter">Anisotropic Filtering</label>
-                        <select class="form-select" id="gsFilter" data-gs-key="anisotropic_filtering"
-                            data-gs-type="select">
-                            <option value="0">off</option>
-                            <option value="1">1x</option>
-                            <option value="2">2x</option>
-                            <option value="3">4x</option>
-                            <option value="4">8x</option>
-                            <option value="5">16x</option>
-                        </select>
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsContextHelp">Contextual Help</label>
-                        <input class="form-check-input" type="checkbox" id="gsContextHelp" data-gs-key="context_help"
-                            data-gs-type="bool">
-                    </div>
-                    <hr>
-                    <div class="form-check">
-                        <label class="form-check-label" for="gsExtendedAudio">Extended Audio Memory</label>
-                        <input class="form-check-input" type="checkbox" id="gsExtendedAudio" data-gs-key="audio_memory"
-                            data-gs-type="bool">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-success" id="modGSBTNSave"
-                        data-bs-dismiss="modal">Save</button>
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal"
-                        id="modGSBTNCancel">Cancel</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="notification" class="toast" role="alert">
-            <div class="toast-header">
-                <strong class="me-auto">Launcher Update Available</strong>
-                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
-            </div>
-            <div class="toast-body">
-                There is a new version of Hunter Reborn Launcher.
-                <br>
-                It's recommended to install the latest version.
-                <br>
-                You can get download the update <a href="https://github.com/CreCraft-Studios/HunterRebornLauncher/releases" target="_blank">here</a>
-            </div>
-        </div>
+    <div id="modals">
     </div>
     <script>
         const Animals = Object.freeze({
@@ -396,6 +221,7 @@
             BLACKTAIL_DEER_NON_TYPICAL: 106
         });
     </script>
+    <script src="/javascript/MODAL_TEMPLATES.js" type="application/javascript"></script>
     <script src="/javascript/API.js" type="application/javascript"></script>
     <script src="/javascript/account.js" type="application/javascript"></script>
     <script src="/javascript/launcher.js" type="application/javascript"></script>
@@ -403,12 +229,52 @@
     <script src="/javascript/main.js" type="application/javascript"></script>
     <script src="/javascript/store.js" type="application/javascript"></script>
     <script src="/javascript/map.js" type="application/javascript"></script>
-    <script>
+    <script type="application/javascript">
+        window.HunterReborn ??= {};
+        const modals_dom = document.getElementById("modals");
+        const parser = new DOMParser();
+
         (function () {
+            if (Profile.get().isLoggedIn()) {
+                const doc = parser.parseFromString(modals.DELETE_ACCOUNT, "text/html");
+                modals_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
+
+                const modal = document.getElementById("modDeleteAccount");
+                modal.addEventListener("shown.bs.modal", () => {
+                    document.getElementById("modInputDelete").value = "";
+                });
+
+                document.getElementById("modInputDelete").addEventListener("input", (e) => {
+                    const input = e.currentTarget;
+                    const btn = document.getElementById("btnDeleteAccount");
+                    if (input.value === "DELETE-MY-ACCOUNT")
+                        btn.classList.remove("disabled");
+                    else
+                        btn.classList.add("disabled");
+                });
+
+                document.getElementById("btnDeleteAccount").addEventListener("click", async () => {
+                    if (!confirm("Are you absolutely sure you want to permanently delete your account?\n\nThis is your final warning. This action cannot be undone.")) {
+                        alert("Cancelled deleting your account.\n\nYour account is NOT deleted");
+                        return;
+                    }
+
+                    const response = await API.send(API.ENDPOINT.PROFILE.DELETE_ACCOUNT, { delete: document.getElementById("modInputDelete").value });
+                    if (response.success) {
+                        alert("Account has been deleted");
+                        window.location.href = HR.urls.base;
+                    } else alert("It appears the server ran into some error when attempting to delete your account.\n\nPlease try again later.");
+                });
+            }
+
             if (!LAUNCHER.isLauncher())
                 return;
+            else if (Profile.get().isLoggedIn()) {
+                const doc = parser.parseFromString(modals.GAME_SETTINGS, "text/html");
+                modals_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
+            }
 
-            if (typeof window.HunterReborn === "undefined")
+            if (Object.keys(window.HunterReborn).length < 1)
                 return;
 
             HunterReborn.getMinimumSupportedVersion = function () {
@@ -427,7 +293,11 @@
                 };
             };
 
-            if (HunterReborn.isUpdateRequired()) {
+            if (!HunterReborn.isUpdateRequired()) {
+                const doc = parser.parseFromString(modals.UPDATE_REQUIRED, "text/html");
+                modals_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
+
+
                 const updateNote = document.getElementById("modUpdateRequired");
                 const modal = bootstrap.Modal.getOrCreateInstance(updateNote);
                 modal.show();
@@ -436,39 +306,14 @@
             }
 
             if (HunterReborn.isLauncherOutdated()) {
+                const doc = parser.parseFromString(modals.UPDATE_AVAILABLE, "text/html");
+                modals_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
+
                 const toast = document.getElementById("notification");
-                const boot = new bootstrap.Toast(toast, {autohide:false});
+                const boot = new bootstrap.Toast(toast, { autohide: false });
                 boot.show();
             }
-
         })();
-
-        const modal = document.getElementById("modDeleteAccount");
-        modal.addEventListener("shown.bs.modal", ()=>{
-            document.getElementById("modInputDelete").value="";
-        });
-
-        document.getElementById("modInputDelete").addEventListener("input", (e)=>{
-            const input = e.currentTarget;
-            const btn = document.getElementById("btnDeleteAccount");
-            if (input.value==="DELETE-MY-ACCOUNT")
-                btn.classList.remove("disabled");
-            else
-                btn.classList.add("disabled");
-        });
-
-        document.getElementById("btnDeleteAccount").addEventListener("click", async ()=>{
-            if (!confirm("Are you absolutely sure you want to permanently delete your account?\n\nThis is your final warning. This action cannot be undone.")) {
-                alert("Cancelled deleting your account.\n\nYour account is NOT deleted");
-                return;
-            }
-
-            const response = await API.send(API.ENDPOINT.PROFILE.DELETE_ACCOUNT, {delete:document.getElementById("modInputDelete").value});
-            if (response.success) {
-                alert("Account has been deleted");
-                window.location.href=HR.urls.base;
-            }else alert("It appears the server ran into some error when attempting to delete your account.\n\nPlease try again later.");
-        });
     </script>
 </body>
 

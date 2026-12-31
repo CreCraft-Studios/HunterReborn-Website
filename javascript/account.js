@@ -29,6 +29,11 @@ class Profile {
         this.#loggedIn=true;
 
         if (this.displayName==null) {
+            const mod_dom = document.getElementById("modals");
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(modals.SET_USERNAME, "text/html");
+            mod_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
+
             const mod = new bootstrap.Modal(document.getElementById("modUsername"));
             mod.show();
 

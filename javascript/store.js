@@ -12,6 +12,8 @@ const STORE = (function(){
         page:0
     }
 
+    let hasInit=false;
+
     const storeCatalogTemplate = `<div class="item">
                                         <div class="item-inner">
                                                 <a class="details-link" data-item-id="" href="/store/item/{id}">
@@ -103,8 +105,6 @@ const STORE = (function(){
     </tbody>
 </table>`;
 
-    const mod = new bootstrap.Modal(document.getElementById("modPurchase"));
-
     async function purchaseItem(event) {
         const btn = event.currentTarget;
         btn.disabled=true;
@@ -121,8 +121,9 @@ const STORE = (function(){
             item_id:itemId,
             amount:1
         });
-
+         
         const purchaseNotification = document.getElementById("modPurchase");
+        const mod = new bootstrap.Modal(document.getElementById("modPurchase"));
         if (response.success) {
             Profile.get().setGmsBalance(response.balance);
             if (!item.canOwnMultiple){
@@ -170,10 +171,6 @@ const STORE = (function(){
         for(const item of Object.values(catalog.items)) {
             catalog.item_ids.push(item.id);
         }
-
-        console.log("Grabbing store-item-display");
-        const display = document.getElementById("store-item-display");
-        display.querySelector(".store-btn-buy").addEventListener("click", async (e)=>{await purchaseItem(e)});
     }
 
     function createStoreSubCat(children, selectedCatId, parentId) {
@@ -235,8 +232,19 @@ const STORE = (function(){
     }
 
     async function init() {
-        await initCatalog();
+        if (hasInit)
+            return;
+        hasInit=true;
+
+        const modals_dom = document.getElementById("modals");
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(modals.PURCHASE_COMPLETE, "text/html");
+        modals_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
+        
         await initStore();
+
+        const display = document.getElementById("store-item-display");
+        display.querySelector(".store-btn-buy").addEventListener("click", async (e)=>{await purchaseItem(e)});
     }
 
     function isGun(itemId) {
@@ -580,6 +588,7 @@ const STORE = (function(){
     return {
         handleStore,
         loadInvetoryItems,
-        catalog
+        catalog,
+        initCatalog
     }
 }());
