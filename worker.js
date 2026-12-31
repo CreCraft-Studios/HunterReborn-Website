@@ -117,17 +117,17 @@ async function getSitemap() {
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
             <url>
                 <loc>https://hunterreborn.crecraftstudios.com/</loc>
-                <lastmod>2026-12-23</lastmod>
+                <lastmod>2026-12-31</lastmod>
                 <priority>1.0</priority>
             </url>
             <url>
                 <loc>https://hunterreborn.crecraftstudios.com/privacy</loc>
-                <lastmod>2026-12-23</lastmod>
+                <lastmod>2026-12-31</lastmod>
                 <priority>0.5</priority>
             </url>
             <url>
                 <loc>https://hunterreborn.crecraftstudios.com/terms</loc>
-                <lastmod>2026-12-23</lastmod>
+                <lastmod>2026-12-31</lastmod>
                 <priority>0.5</priority>
             </url>
     `;
