@@ -144,7 +144,7 @@ HR.navigate = function (path, push = true) {
                     const a = document.createElement("a");
                     const row = document.createElement("div");
                     const hr = document.createElement("hr");
-                    const title = document.createElement("p");
+                    const title = document.createElement("h3");
                     const date = document.createElement("p");
                     const text = document.createElement("P");
 

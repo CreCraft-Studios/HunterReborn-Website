@@ -88,39 +88,102 @@ export const templates = Object.freeze({
                             type="video/webm">
                     </video>
                 </div>
-                <p class="feed-txt">Hunter Reborn is an unofficial community project dedicated to keeping theHunter Classic alive and going.
-                    <br>Built from the ground up by CreCraft Studios, development began in July 2026, with Hunter Reborn officially releasing on 13 November 2026.
+                <div class="feed-txt">
                     <br>
                     <br>
-                    Our goal is to preserve the classic hunting experience and give players a way to continue enjoying the game for years to come.
-                    <br><br>
-                    With 12 huntable reserves and 51 huntable species across the Evergreen Hunting Reserve, there's plenty to explore and hunt.
+                    <h1>Welcome to Hunter Reborn – Keep the Hunt Alive!</h1>
+
+                    <p>
+                        <strong>Hunter Reborn is a community-driven project dedicated to preserving and continuing the classic hunting experience of theHunter Classic.</strong>
+                        Developed independently by CreCraft Studios, Hunter Reborn brings the familiar world of classic hunting back to life, giving players the opportunity to explore, hunt, and enjoy the wilderness once again.
+                    </p>
+
+                    <p>
+                        Development began in July 2026, with Hunter Reborn officially launching on <strong>13 November 2026</strong>.
+                        Built from the ground up, this unofficial project aims to preserve the spirit of the original game while providing a platform for future improvements, new features, and community-driven development.
+                    </p>
+
                     <br>
-                    Whether you prefer hunting on foot, taking a Jeep out into the wilderness, setting up camp with a tent, or stalking your prey from above in a trusty tree stand, we've got you covered.
+                    <h2>Explore the World of theHunter Classic</h2>
+
+                    <p>
+                        Step into the wilderness and experience a variety of hunting environments across <strong>12 huntable reserves and 51 huntable species</strong>.
+                        From tracking deer through dense forests to pursuing bears and other wildlife, there's always something waiting to be discovered.
+                    </p>
+
+                    <p>
+                        Hunter Reborn offers several ways to experience the hunt. Explore the reserves on foot, travel through the wilderness in a drivable Jeep, or find the perfect vantage point using a tree stand.
+                        Set up a tent or ground blind, prepare your equipment, and wait for the perfect opportunity.
+                    </p>
+
+                    <p>
+                        Whether you're a seasoned hunter or just getting started, there's plenty to discover.
+                    </p>
+
                     <br>
-                    Not sure which weapons or ammunition to use? Don't worry! Our trusty store has you covered, providing useful information on compatible equipment and ammunition, as well as which species can be hunted with each weapon.
-                    <br><br>
-                    <strong>Features</strong>
-                    <br>• 12 huntable reserves
-                    <br>• 51 huntable species
-                    <br>• Drivable vehicles
-                    <br>• Bird hunting
-                    <br>• Deer hunting
-                    <br>• Bear hunting
-                    <br>• Tents, treestands, ground blinds
-                    <br>• Singleplayer
-                    <br><br>
-                    <strong>Store Prices & Harvest Payouts</strong>
+                    <h2>Hunting Equipment, Weapons &amp; Ammunition</h2>
+
+                    <p>
+                        Choosing the right equipment is an important part of every successful hunt.
+                        Hunter Reborn features an in-game store where you can explore available weapons, ammunition, optics, hunting equipment, and other items.
+                    </p>
+
+                    <p>
+                        Not sure which ammunition works with your rifle, or which species can be hunted with a particular weapon?
+                        Our store provides useful compatibility information to help you make informed equipment choices before heading into the wilderness.
+                    </p>
+
                     <br>
-                    We've made some adjustments to the store prices compared to the original game. All em$ prices have been removed, with the original prices converted from em$ to gm$ at a rate of <strong>1 em$ = 10 gm$</strong>.
+                    <h2>Hunter Reborn Features</h2>
+
+                    <ul>
+                        <li><strong>12 Huntable Reserves</strong> – Explore a variety of hunting environments.</li>
+                        <li><strong>51 Huntable Species</strong> – Discover a diverse selection of wildlife.</li>
+                        <li><strong>Drivable Vehicles</strong> – Take a Jeep into the wilderness and explore the reserves.</li>
+                        <li><strong>Bird Hunting</strong> – Experience hunting beyond traditional big-game species.</li>
+                        <li><strong>Deer Hunting</strong> – Track and pursue a variety of deer species.</li>
+                        <li><strong>Bear Hunting</strong> – Head into the wilderness in search of bears.</li>
+                        <li><strong>Hunting Equipment</strong> – Use tents, tree stands, and ground blinds to prepare for your hunts.</li>
+                        <li><strong>Singleplayer Gameplay</strong> – Enjoy the hunting experience at your own pace.</li>
+                    </ul>
+
                     <br>
-                    Harvest payouts have also been adjusted. Payouts are currently calculated at <strong>CSS × 2.5</strong> to help compensate for the absence of missions and their associated rewards.
+                    <h2>Store Prices &amp; Harvest Rewards</h2>
+
+                    <p>
+                        Hunter Reborn features an adjusted in-game economy to make progression work without the original game's premium currency and mission reward systems.
+                    </p>
+
+                    <p>
+                        All original em$ prices have been removed, with store prices converted from em$ to gm$ at a rate of <strong>1 em$ = 10 gm$</strong>.
+                    </p>
+
+                    <p>
+                        Harvest rewards have also been adjusted. Current payouts are calculated using <strong>CSS × 2.5</strong>, helping compensate for the absence of missions and their associated rewards.
+                    </p>
+
+                    <p>
+                        When missions are introduced in a future update, this increased harvest payout multiplier will be removed, and harvest rewards will return to their normal CSS values.
+                    </p>
+
                     <br>
-                    Once missions are introduced, the increased harvest payout multiplier will be removed and payouts will return to their normal CSS values.
-                </p>
+                    <h2>An Unofficial Community Preservation Project</h2>
+
+                    <p>
+                        Hunter Reborn is independently developed by CreCraft Studios and is not affiliated with, endorsed by, or associated with the original developers or publishers of theHunter Classic.
+                    </p>
+
+                    <p>
+                        Our mission is simple: keep the classic hunting experience accessible, preserve what made the original game special, and continue building upon it for the future.
+                    </p>
+
+                    <p>
+                        <strong>The hunt doesn't have to end. Welcome to Hunter Reborn!</strong>
+                    </p>
+                </div>
             </div>`,
 
-    NEWS: `<h3 class="hr-menu-title" id="news-title-main">LATEST NEWS</h3>
+    NEWS: `<h1 class="hr-menu-title" id="news-title-main">LATEST NEWS</h1>
             <div class="container">
                 <div id="container-news">
                     <div style="display: flex; justify-content: center;">
@@ -129,14 +192,14 @@ export const templates = Object.freeze({
                 </div>
             </div>`,
 
-    NEWS_WORKER_LATEST: `<h3 class="hr-menu-title" id="news-title-main">LATEST NEWS</h3>
+    NEWS_WORKER_LATEST: `<h1 class="hr-menu-title" id="news-title-main">LATEST NEWS</h1>
             <div class="container">
                 <div id="container-news" class="pre-loaded">
                     {CONTENT}
                 </div>
             </div>`,
 
-    NEWS_WORKER_ARTICLE: `<h3 class="hr-menu-title news-title news" id="news-title-main">{TITLE}</h3>
+    NEWS_WORKER_ARTICLE: `<h1 class="hr-menu-title news-title news" id="news-title-main">{TITLE}</h1>
             <div class="container">
                 <div id="container-news" class="pre-loaded">
                     {CONTENT}
