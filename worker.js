@@ -233,7 +233,7 @@ async function getNews(html, path) {
                 <a class="news-item" href="/news/{LINK}">
                     <div class="row">
                         <hr>
-                        <p class="news-title news">{TITLE}</p>
+                        <h3 class="news-title news">{TITLE}</h3>
                         <p class="news">{DATE}</p>
                         <div class="news">{TEXT}</div>
                     </div>
