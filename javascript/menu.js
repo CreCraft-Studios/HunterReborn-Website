@@ -1,4 +1,4 @@
-import { templates } from "./TEMPLATES.js";
+import { templates } from "/javascript/TEMPLATES.js";
 
 HR.pages = new Map();
 HR.pages.set("feed", { id: "menu-feed", template: templates.FEED, needAccount:false });
@@ -10,7 +10,6 @@ HR.pages.set("privacy", { id: "menu-privacy", template: templates.PRIVACY, needA
 HR.pages.set("profile-settings", { id: "menu-profile-settings", template: templates.PROFILE_SETTINGS, needAccount:true });
 
 function initPage(parentPath) {
-    console.log(`Call initPage for path: ${parentPath}`);
     const obj = HR.pages.get(parentPath) ?? HR.pages.get("feed");
     if (obj != null) {
         const dom = document.getElementById(obj.id);
@@ -20,10 +19,8 @@ function initPage(parentPath) {
                 return;
             }
 
-            console.log(`Inserting template for path: ${parentPath}`);
             dom.innerHTML = obj.template;
             dom.classList.add("loaded");
-            console.log("Template inserted");
         }
     }
 }
@@ -45,6 +42,8 @@ HR.navigate = function (path, push = true) {
 };
 
 (async function () {
+    await STORE.initCatalog();
+
     function handleSettings(detail) {
         document.title = "Hunter Reborn • Keep the hunt alive | theHunter Classic";
         const path = detail.path.replace(/^\//, "").split("/")[1] ?? null;
@@ -145,7 +144,7 @@ HR.navigate = function (path, push = true) {
                     const a = document.createElement("a");
                     const row = document.createElement("div");
                     const hr = document.createElement("hr");
-                    const title = document.createElement("p");
+                    const title = document.createElement("h3");
                     const date = document.createElement("p");
                     const text = document.createElement("P");
 
@@ -194,7 +193,7 @@ HR.navigate = function (path, push = true) {
             handleSettings(detail);
 
         if (startPage == "news")
-            await loadNews(detail);
+            loadNews(detail);
 
         if (selectedMenu?.id == page)
             return;
