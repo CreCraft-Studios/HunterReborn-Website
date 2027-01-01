@@ -3,3 +3,6 @@ static/
 
 old_map.js
 .htaccess
+
+javascript/client/
+client.html

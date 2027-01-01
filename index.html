@@ -293,7 +293,7 @@
                 };
             };
 
-            if (!HunterReborn.isUpdateRequired()) {
+            if (HunterReborn.isUpdateRequired()) {
                 const doc = parser.parseFromString(modals.UPDATE_REQUIRED, "text/html");
                 modals_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
 
