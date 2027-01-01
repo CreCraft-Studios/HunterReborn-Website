@@ -28,6 +28,8 @@ class Profile {
         this.hostname=data.profile.hostname;
         this.#loggedIn=true;
 
+        this.#onLogin();
+
         if (this.displayName==null) {
             const mod_dom = document.getElementById("modals");
             const parser = new DOMParser();
@@ -96,6 +98,13 @@ class Profile {
 
     isLoggedIn() {
         return this.#loggedIn;
+    }
+
+    #onLogin() {
+        window.dispatchEvent(new CustomEvent("onProfileLoggedIn"), {});
+    }
+    #onLogout() {
+        window.dispatchEvent(new CustomEvent("onProfileLogout"), {});
     }
 
     async logout() {

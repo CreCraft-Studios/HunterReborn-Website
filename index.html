@@ -74,7 +74,7 @@
                             </button>
                             <ul class="dropdown-menu" style="">
                                 <div id="btnGameSettings" type="button" class="btn-dropdown-menu" data-bs-toggle="modal"
-                                    data-bs-target="/modGameSettings">
+                                    data-bs-target="#modGameSettings">
                                     <p>Game Settings</p>
                                 </div>
                                 <div class="btn-dropdown-menu"><a role="button" href="/profile-settings/delete">
@@ -235,7 +235,9 @@
         const parser = new DOMParser();
 
         (function () {
-            if (Profile.get().isLoggedIn()) {
+            window.addEventListener("onProfileLoggedIn", (e)=> {
+                console.log(e);
+                console.log("inject delete modal");
                 const doc = parser.parseFromString(modals.DELETE_ACCOUNT, "text/html");
                 modals_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
 
@@ -265,14 +267,10 @@
                         window.location.href = HR.urls.base;
                     } else alert("It appears the server ran into some error when attempting to delete your account.\n\nPlease try again later.");
                 });
-            }
+            });
 
             if (!LAUNCHER.isLauncher())
                 return;
-            else if (Profile.get().isLoggedIn()) {
-                const doc = parser.parseFromString(modals.GAME_SETTINGS, "text/html");
-                modals_dom.appendChild(document.importNode(doc.body.firstElementChild, true));
-            }
 
             if (Object.keys(window.HunterReborn).length < 1)
                 return;

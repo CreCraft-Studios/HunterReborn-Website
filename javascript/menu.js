@@ -14,7 +14,8 @@ function initPage(parentPath) {
     if (obj != null) {
         const dom = document.getElementById(obj.id);
         if (dom && !dom.classList.contains("loaded") && !dom.classList.contains("pre-loaded")) {
-            if (obj.needAccount) {
+            if (obj.needAccount && !Profile.get().isLoggedIn()) {
+                console.log("Not currently logged in, redirecting to home page");
                 HR.navigate("/");
                 return;
             }
