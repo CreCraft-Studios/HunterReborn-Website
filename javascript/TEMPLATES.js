@@ -586,7 +586,7 @@ export const templates = Object.freeze({
                                 <br>
                                 But your other details such as profile, harvest, hunts, etc. will be deleted.
                                 <hr>
-                                <button class="btn btn-danger" type="button" data-bs-toggle="modal" data-bs-target="/modDeleteAccount"><i class="bi bi-trash"></i> Delete Account</button>
+                                <button class="btn btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#modDeleteAccount"><i class="bi bi-trash"></i> Delete Account</button>
                         </div>
                     </div>
                 </div>

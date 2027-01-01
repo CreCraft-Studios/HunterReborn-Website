@@ -534,6 +534,11 @@ HUNT = (function () {
 
         const json = await chrome.webview.hostObjects.GameSettings.Get();
         game_settings = JSON.parse(json);
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(modals.GAME_SETTINGS, "text/html");
+        document.getElementById("modals").appendChild(doc.body.firstElementChild, true);
+
         loadSettings();
     }
 
